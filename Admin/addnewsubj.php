@@ -4,7 +4,7 @@ require_role('admin');
 require_once(__DIR__ . '/../config/db.php');
 require_once(__DIR__ . '/includes/subject_save.php');
 
-$courses = array_column($conn->query("SELECT course_code FROM courses_tbl ORDER BY course_code")->fetch_all(MYSQLI_ASSOC), 'course_code');
+$courses = array_column($conn->query("SELECT course_code FROM courses_tbl WHERE is_offered=1 ORDER BY course_code")->fetch_all(MYSQLI_ASSOC), 'course_code');
 $v = ['numunits' => 3];
 
 if (isset($_POST['register'])) {
@@ -16,27 +16,28 @@ if (isset($_POST['register'])) {
 			$units = (string)$v['numunits'];
 			$islab = $v['islab']; $istut = $v['istutorial'];
 			$stmt = $conn->prepare("INSERT INTO subjecttbl
-				(subjectcode, subjecttitle, numofunits, room, time, instructor, day, islab, istutorial, description, course_con)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-			$stmt->bind_param("sssssssiiss", $v['scode'], $v['stitle'], $units, $v['sroom'], $v['stime'], $v['sinstructor'], $v['sday'], $islab, $istut, $v['cdescription'], $v['course']);
+				(subjectcode, subjecttitle, numofunits, room, time, instructor, day, islab, istutorial, description, course_con, semester)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+			$stmt->bind_param("sssssssiisss", $v['scode'], $v['stitle'], $units, $v['sroom'], $v['stime'], $v['sinstructor'], $v['sday'], $islab, $istut, $v['cdescription'], $v['course'], $v['semester']);
 			$stmt->execute();
-			js_alert('Successfully Created new Subject');
-			js_redirect('subjectreg.php');
-			exit;
+			notify_user('Successfully Created new Subject', true);
+			redirect_to('subjectreg.php');
 		} catch (mysqli_sql_exception $e) {
 			$error = ($e->getCode() == 1062) ? 'That subject code already exists.' : 'The subject could not be saved.';
 		}
 	}
-	js_alert($error);
+	notify_user($error);
 }
 
-include(__DIR__ . '/includes/page_top.php');
+$pageTitle = 'Add subject';
+require __DIR__ . '/../includes/workspace_top.php';
 ?>
-	<center>
+
+
 	<form class='cmxform' method='POST'>
 		<?php include(__DIR__ . '/includes/subject_form.php'); ?>
-		<div align='center'><input type='submit' name='register' value='Add new subject'>&nbsp;&nbsp;
+		<div class="actions"><input type='submit' name='register' value='Add new subject'>&nbsp;&nbsp;
 		<a href="subjectreg.php">Cancel</a></div>
 	</form>
-	</center>
-<?php include(__DIR__ . '/includes/page_bottom.php'); ?>
+
+<?php require __DIR__ . '/../includes/workspace_bottom.php'; ?>

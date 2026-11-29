@@ -1,103 +1,109 @@
 <?php
-require_once(__DIR__ . '/includes/auth.php');   // starts the session
-require_once(__DIR__ . '/config/db.php');
-
-// Too many wrong passwords for one username from one address: wait before trying again.
-const LOGIN_MAX_FAILS = 5;
-const LOGIN_WINDOW_MINUTES = 15;
-
-if (isset($_POST['submit'])) {
-	$username = trim($_POST['username'] ?? '');
-	$password = (string)($_POST['password'] ?? '');
-	$attemptName = substr($username, 0, 50);
-	$ip = substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
-
-	$stmt = $conn->prepare("SELECT COUNT(*) FROM login_attempts WHERE username = ? AND ip = ?
-	                        AND attempted_at > (NOW() - INTERVAL " . LOGIN_WINDOW_MINUTES . " MINUTE)");
-	$stmt->bind_param("ss", $attemptName, $ip);
-	$stmt->execute();
-	$stmt->bind_result($recentFails);
-	$stmt->fetch();
-	$stmt->close();
-
-	$row = null;
-	if ($recentFails < LOGIN_MAX_FAILS) {
-		$stmt = $conn->prepare("SELECT ID, username, password, user_type FROM usertbl WHERE username = ? LIMIT 1");
-		$stmt->bind_param("s", $username);
-		$stmt->execute();
-		$row = $stmt->get_result()->fetch_assoc();
-	}
-
-	if ($recentFails >= LOGIN_MAX_FAILS) {
-		js_alert("Too many failed attempts. Please wait " . LOGIN_WINDOW_MINUTES . " minutes and try again.");
-	} elseif (!$row || !password_matches($password, $row['password'])) {
-		$ins = $conn->prepare("INSERT INTO login_attempts (username, ip) VALUES (?, ?)");
-		$ins->bind_param("ss", $attemptName, $ip);
-		$ins->execute();
-		$conn->query("DELETE FROM login_attempts WHERE attempted_at < (NOW() - INTERVAL 1 DAY)");
-		js_alert("User doesn't exist please try again.");
-	} else {
-		$clr = $conn->prepare("DELETE FROM login_attempts WHERE username = ? AND ip = ?");
-		$clr->bind_param("ss", $attemptName, $ip);
-		$clr->execute();
-		// Old plain-text passwords are upgraded to a hash the first time their owner logs in.
-		if (password_is_legacy($row['password'])) {
-			$up = $conn->prepare("UPDATE usertbl SET password = ? WHERE ID = ?");
-			$hash = password_make($password);
-			$up->bind_param("si", $hash, $row['ID']);
-			$up->execute();
-		}
-		session_regenerate_id(true);
-		$_SESSION['username'] = $row['username'];
-		$_SESSION['userID']   = (int)$row['ID'];
-		$_SESSION['logcheck'] = 1;
-
-		if ($row['user_type'] == 'admin') {
-			$_SESSION['type'] = 'admin';
-			js_alert('Successfully log in as Administrator');
-			js_redirect('Admin/adminindex.php');
-		} else {
-			$_SESSION['type'] = 'student';
-			js_alert('Successfully log in as Student');
-			js_redirect('student/studentindex.php');
-		}
-		exit;
-	}
+// Keep accepting sign-in submissions from older clients and bookmarked forms.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require __DIR__ . '/portal.php';
+    exit;
+}
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/enrollment_calendar.php';
+require_once __DIR__ . '/config/connection.php';
+$school = require __DIR__ . '/config/school.php';
+$programs = null;
+$windows = [];
+try {
+    $catalog = enrollment_connection();
+    $programs = $catalog->query('SELECT course_code, course_title FROM courses_tbl WHERE is_offered=1 ORDER BY course_title')->fetch_all(MYSQLI_ASSOC);
+    $windows = term_windows($catalog);
+} catch (mysqli_sql_exception $e) {
+    // The public entrance remains usable while the catalog is unavailable.
 }
 ?>
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<title>LOGIN PAGE</title>
-
-<link href="assets/css/style.css" rel="stylesheet" type="text/css"/>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rizing University · Enrollment</title>
+<link rel="icon" type="image/png" href="assets/img/crest-orange.png">
+<link rel="stylesheet" href="assets/css/public.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 </head>
-<body class="login">
-
-
-
-
-	<div class = "loginForm" align="center">
-	
-	<h1>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspSystem Login</h1>
-	
-<form method="POST">	
-<div style="float:left; margin-top: -40px; margin-left: 40px;">
-<img src="assets/img/logo-login.jpg" width="160px" width="110px">
-</div>
-<div style="margin-left: auto; margin-right: auto;">
-	
-	</br>
-	<b>Username:</b>
-	<input type="text" class="text" required='required'  name="username"/>
-	</br></br>
-	<b>Password :</b>
-
-	<input type="password" class="text"  required='required' name="password"/>
-	</br></br>
-<input type="submit" name="submit" value="Login" class="btn"/>
-	</div>
-</form>
-</body>
-</html>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+    <div class="wrap">
+        <a class="brand" href="./"><img class="mark" src="assets/img/crest-white.png" width="48" height="48" alt=""><span>Rizing University</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#programs">Academics</a>
+            <a href="#university">The university</a>
+            <a href="#enrollment">Enrollment guide</a>
+            <a class="portal-link" href="portal.php">Portal sign in</a>
+        </nav>
+    </div>
+</header>
+<main id="main">
+    <section class="campus-hero" aria-labelledby="welcome-title">
+        <div class="hero-image"><img src="assets/img/university-campus.webp" alt="" width="1180" height="773" fetchpriority="high"></div>
+        <div class="wrap hero-panel">
+            <p class="hero-year">Academic year <?= h(SCHOOL_YEAR) ?></p>
+            <h1 id="welcome-title"><span class="hero-intro">Enrollment at</span>Rizing <span class="hero-name">University</span></h1>
+            <div class="hero-enrollment">
+                <p>Explore the programs at Rizing, plan your semester, and follow your enrollment through approval.</p>
+                <div class="actions">
+                    <a class="button arrow" href="portal.php">Sign in to enroll</a>
+                    <a class="hero-link" href="register.php">Create student account</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="programs wrap" id="programs" aria-labelledby="program-heading">
+        <div><h2 id="program-heading">Academic programs</h2>
+        <p>Once enrolled in a program, use the student portal to view its curriculum and available subjects.</p></div>
+        <?php if ($programs) { ?>
+        <ul class="program-list">
+        <?php foreach ($programs as $program) { ?>
+            <li><span><?= h(strtoupper($program['course_code'])) ?></span><strong><?= h($program['course_title']) ?></strong></li>
+        <?php } ?>
+        </ul>
+        <?php } else { ?><p><?= $programs === null ? 'The program catalog is temporarily unavailable.' : 'The registrar has not listed any programs yet.' ?></p><?php } ?>
+    </section>
+    <section class="guide" id="enrollment" aria-labelledby="guide-heading">
+        <div class="wrap">
+        <div class="guide-title">
+            <h2 id="guide-heading">Enrollment guide</h2>
+            <p>Academic year <strong><?php echo h(SCHOOL_YEAR); ?></strong></p>
+        </div>
+        <?php if ($windows) { ?>
+        <div class="public-calendar" role="region" aria-label="Enrollment dates">
+            <?php foreach (SEMESTERS as $semester) {
+                if (!isset($windows[$semester])) { continue; }
+                $window = $windows[$semester];
+                $phase = enrollment_phase($window);
+                $nextDate = ['Upcoming'=>'starts', 'Registration'=>'adjustment', 'Adjustment'=>'ends'][$phase] ?? null; ?>
+                <div class="calendar-term<?= in_array($phase, ['Registration','Adjustment'], true) ? ' is-open' : '' ?>"><header><strong><?= h($semester) ?></strong><span><?= h($phase) ?></span></header>
+                <dl><?php foreach (['starts'=>'Registration opens','adjustment'=>'Adjustment begins','ends'=>'Enrollment closes'] as $field=>$label) { ?>
+                    <div<?= $field === $nextDate ? ' class="next-date"' : '' ?>><dt><?= $label ?></dt><dd><time datetime="<?= h($window[$field]) ?>"><?= h((new DateTimeImmutable($window[$field]))->format('M j, Y')) ?></time></dd></div>
+                <?php } ?></dl></div>
+            <?php } ?>
+        </div>
+        <?php } ?>
+        <ol class="steps">
+            <li><h3>Get your account</h3><p><a href="register.php">Create a student account</a> to receive your ID, then sign in with your birthdate.</p></li>
+            <li><h3>Choose your subjects</h3><p><a href="portal.php">Sign in to the portal</a> to select your semester and the subjects offered for your program.</p></li>
+            <li><h3>Review and submit</h3><p>Check your units and fees, then submit your form. Track approval in My Enrollment Report.</p></li>
+        </ol>
+        </div>
+    </section>
+    <section class="about" id="university" aria-labelledby="about-heading">
+        <div class="wrap about-layout">
+            <img src="assets/img/library.webp" alt="" width="900" height="600" loading="lazy">
+            <div>
+                <h2 id="about-heading">About Rizing</h2>
+                <p><?= h($school['description']) ?></p>
+                <h3>Our vision</h3><p><?= h($school['vision']) ?></p>
+                <h3>Our mission</h3><p><?= h($school['mission']) ?></p>
+            </div>
+        </div>
+    </section>
+</main>
+<footer><div class="wrap"><span>Rizing University</span><span><?= h($school['address']) ?></span><a href="privacy.php">Privacy notice</a><a href="portal.php">Student &amp; staff portal</a></div></footer>
+</body></html>

@@ -4,7 +4,7 @@ require_role('admin');
 require_once(__DIR__ . '/../config/db.php');
 require_once(__DIR__ . '/includes/student_form_lib.php');
 
-$courses = array_column($conn->query("SELECT course_code FROM courses_tbl ORDER BY course_code")->fetch_all(MYSQLI_ASSOC), 'course_code');
+$courses = array_column($conn->query("SELECT course_code FROM courses_tbl WHERE is_offered=1 ORDER BY course_code")->fetch_all(MYSQLI_ASSOC), 'course_code');
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
 
 $stmt = $conn->prepare("SELECT s.*, u.username FROM studenttbl s JOIN usertbl u ON u.ID = s.accountID WHERE s.ID = ? AND u.user_type = 'student' LIMIT 1");
@@ -12,12 +12,15 @@ $stmt->bind_param("i", $id);
 $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
 if (!$row) {
-	js_alert('That student account was not found.');
-	js_redirect('userreg.php');
-	exit;
+	notify_user('That student account was not found.');
+	redirect_to('userreg.php');
 }
+// Allow an existing historical record to retain its own retired program.
+if (!in_array($row['course'], $courses, true)) { $courses[] = $row['course']; }
 $accountID = (int)$row['accountID'];
 $isEdit = true;
+$fixedID = $row['username'] === $row['studnum'] &&
+    (preg_match('/^[0-9]{2}-[0-9]{4}$/D', $row['studnum']) || $row['studnum'] === sprintf('RU-%08d', $row['ID']));
 
 $v = [
 	'username' => $row['username'], 'course' => $row['course'], 'yrlvlsec' => $row['yearlvl'], 'snum' => $row['studnum'],
@@ -31,17 +34,20 @@ $v = [
 
 if (isset($_POST['save'])) {
 	foreach (STUDENT_FIELDS as $k) { $v[$k] = trim($_POST[$k] ?? ''); }
-	$newPassword = (string)($_POST['password'] ?? '');
-	$fullname = trim($v['fname'] . " " . $v['minitial'] . " " . $v['lname']);
+	if ($fixedID) {
+        $v['username'] = $v['snum'] = $row['studnum'];
+    }
+    $newPassword = (string)($_POST['password'] ?? '');
+	$fullname = student_fullname($v);
 
 	if (!csrf_valid()) {
-		js_alert('Your session expired. Please try again.');
+		notify_user('Your session expired. Please try again.');
 	} elseif ($v['username'] === '' || $v['snum'] === '') {
-		js_alert('Username and student number are required.');
+		notify_user('Username and student number are required.');
 	} elseif (!in_array($v['course'], $courses, true)) {
-		js_alert('Please select a valid course.');
+		notify_user('Please select a valid course.');
 	} elseif (($err = student_validate($v)) !== '') {
-		js_alert($err);
+		notify_user($err);
 	} else {
 		try {
 			$conn->begin_transaction();
@@ -65,31 +71,32 @@ if (isset($_POST['save'])) {
 				$v['address2'], $id);
 			$s->execute();
 			$conn->commit();
-			js_alert('Successfully updated the account');
-			js_redirect('userreg.php');
-			exit;
+			notify_user('Successfully updated the account', true);
+			redirect_to('userreg.php');
 		} catch (mysqli_sql_exception $e) {
 			$conn->rollback();
 			$msg = $e->getMessage();
 			if (strpos($msg, 'uq_user_username') !== false) {
-				js_alert('That username is already taken.');
+				notify_user('That username is already taken.');
 			} elseif (strpos($msg, 'uq_student_studnum') !== false) {
-				js_alert('That student number is already registered.');
+				notify_user('That student number is already registered.');
 			} else {
-				js_alert('The account could not be saved. Please check the details and try again.');
+				notify_user('The account could not be saved. Please check the details and try again.');
 			}
 		}
 	}
 }
 
-include(__DIR__ . '/includes/page_top.php');
+$pageTitle = 'Edit student';
+require __DIR__ . '/../includes/workspace_top.php';
 ?>
-	<center>
+
+
 	<form class='cmxform' method='POST'>
 		<input type="hidden" name="id" value="<?php echo (int)$id; ?>">
 		<?php include(__DIR__ . '/includes/student_form.php'); ?>
-		<div align='center'><input type='submit' name='save' value='Save changes'>&nbsp;&nbsp;
+		<div class="actions"><input type='submit' name='save' value='Save changes'>&nbsp;&nbsp;
 		<a href="userreg.php">Cancel</a></div>
 	</form>
-	</center>
-<?php include(__DIR__ . '/includes/page_bottom.php'); ?>
+
+<?php require __DIR__ . '/../includes/workspace_bottom.php'; ?>

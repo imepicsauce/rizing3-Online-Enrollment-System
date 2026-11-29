@@ -17,7 +17,12 @@ s,h,_=a("Admin/addnewuser.php"); tk=token(h)
 check("add form renders, course list from database, no warnings", s==200 and "value=\"bsit\"" in h and "value=\"bscs\"" in h and not warns(h), warns(h))
 s,h,_=a("Admin/addnewuser.php",student_post()); check("add without token rejected", "expired" in al(h) and sql("select count(*) from usertbl where username='tester3'")=="0", al(h))
 s,h,_=a("Admin/addnewuser.php",student_post(token=tk,course="nope")); check("invalid course rejected", "valid course" in al(h))
-s,h,_=a("Admin/addnewuser.php",student_post(token=tk)); check("add with token works", "Successfully Created" in al(h) and sql("select count(*) from usertbl where username='tester3'")=="1", al(h))
+s,h,_=a("Admin/addnewuser.php",student_post(token=tk))
+assigned_id = re.search(r"Student ID: ([0-9]{2}-[0-9]{4})\.", al(h)).group(1)
+check("registrar receives assigned ID", sql(f"select count(*) from usertbl where username='{assigned_id}'")=="1")
+# These edit tests cover pre-migration records with independently editable account and student IDs.
+sql(f"update usertbl set username='tester3', must_change_password=0 where username='{assigned_id}'")
+sql(f"update studenttbl set studnum='2026-003' where studnum='{assigned_id}'")
 sid=sql("select ID from studenttbl where studnum='2026-003'")
 s,h,_=a("Admin/userreg.php"); check("user list has EDIT link for the new student, no warnings", f"edituser.php?id={sid}" in h and not warns(h), warns(h))
 
@@ -80,7 +85,7 @@ oid=sql("select ID from student_subject where studentID='2026-003'")
 s,h,_=d("student/report.php",{"cancel_form":oid,"token":ctk}); check("a student cannot cancel someone else's form", sql("select count(*) from student_subject where ID=%s"%oid)=="1")
 s,h,_=d("student/report.php",{"cancel_form":id2,"token":ctk}); check("pending form can be cancelled", sql("select count(*) from student_subject where ID=%s"%id2)=="0" and "cancelled" in al(h), al(h))
 s,h,_=d("student/showsubs.php",{"subject[]":["IT202"],"sem":"2nd Sem","reg":"x","token":tk if False else token(d("student/enroll.php")[1])}); check("after cancelling, a new form for that semester can be submitted", sql("select count(*) from student_subject where studentID='2014-052' and semester='2nd Sem'")=="1", al(h))
-s,h,_=a("Admin/approvals.php",{"form_id":id1,"action":"pending","token":token(a("Admin/approvals.php")[1])}); 
+s,h,_=a("Admin/approvals.php",{"form_id":id1,"action":"pending","token":token(a("Admin/approvals.php?status=approved")[1])});
 s,h,_=d("student/report.php"); check("admin can set approved form back to pending, then student may cancel it", "cancel_form" in h and h.count('name="cancel_form"')==2)
 s,h,_=a("Admin/report.php"); check("admin report shows semester, no warnings", "1st Sem 2026 - 2027" in h and "Semester" in h and not warns(h), warns(h))
 
@@ -93,16 +98,16 @@ s,h,_=a("Admin/deletecurrsubj.php",{"accid":subid,"token":tk}); check("unused su
 
 section("courses")
 s,h,_=a("Admin/courses.php"); tk=token(h); check("courses page lists BSIT/BSCS with counts, no warnings", s==200 and "BSIT" in h and "BSCS" in h and not warns(h), warns(h))
-cp={"action":"add","course_code":"BSBA","course_title":"Bachelor of Science in Business","course_desc":"d","token":tk}
-s,h,_=a("Admin/courses.php",{**cp,"token":""}); check("add without token rejected", sql("select count(*) from courses_tbl where course_code='bsba'")=="0")
-s,h,_=a("Admin/courses.php",cp); check("add course (code lower-cased)", sql("select course_code from courses_tbl where course_code='bsba'")=="bsba" and "added" in al(h), al(h))
+cp={"action":"add","course_code":"TESTBA","course_title":"Bachelor of Science in Business","course_desc":"d","token":tk}
+s,h,_=a("Admin/courses.php",{**cp,"token":""}); check("add without token rejected", sql("select count(*) from courses_tbl where course_code='testba'")=="0")
+s,h,_=a("Admin/courses.php",cp); check("add course (code lower-cased)", sql("select course_code from courses_tbl where course_code='testba'")=="testba" and "added" in al(h), al(h))
 s,h,_=a("Admin/courses.php",cp); check("duplicate code -> friendly message", "already exists" in al(h), al(h))
 s,h,_=a("Admin/courses.php",{**cp,"course_code":"bad code!"}); check("bad characters in code rejected", "can only use" in al(h))
 s,h,_=a("Admin/courses.php",{**cp,"course_title":""}); check("empty title rejected", "required" in al(h))
-cid=sql("select course_ID from courses_tbl where course_code='bsba'")
-s,h,_=a("Admin/courses.php?edit="+cid); check("edit form pre-filled", 'value="bsba"' in h and "Edit Course" in h)
-s,h,_=a("Admin/courses.php",{"action":"save","course_id":cid,"course_code":"bsba2","course_title":"Business","course_desc":"","token":tk}); check("edit course saves", sql("select course_code,course_title from courses_tbl where ID=%s"%cid if False else "select course_code,course_title from courses_tbl where course_ID=%s"%cid)=="bsba2\tBusiness", al(h))
-s,h,_=a("Admin/addnewsubj.php"); check("new course appears in the Add Subject course list", 'value=\'bsba2\'' in h or 'value="bsba2"' in h)
+cid=sql("select course_ID from courses_tbl where course_code='testba'")
+s,h,_=a("Admin/courses.php?edit="+cid); check("edit form pre-filled", 'value="testba"' in h and "Edit Course" in h)
+s,h,_=a("Admin/courses.php",{"action":"save","course_id":cid,"course_code":"testba2","course_title":"Business","course_desc":"","token":tk}); check("edit course saves", sql("select course_code,course_title from courses_tbl where ID=%s"%cid if False else "select course_code,course_title from courses_tbl where course_ID=%s"%cid)=="testba2\tBusiness", al(h))
+s,h,_=a("Admin/addnewsubj.php"); check("new course appears in the Add Subject course list", 'value=\'testba2\'' in h or 'value="testba2"' in h)
 s,h,_=a("Admin/courses.php",{"action":"delete","course_id":"1","token":tk}); check("course with students/subjects cannot be deleted (explains why)", "cannot be deleted" in al(h) and "student(s)" in al(h) and sql("select count(*) from courses_tbl where course_ID=1")=="1", al(h))
 s,h,_=a("Admin/courses.php",{"action":"delete","course_id":cid,"token":tk}); check("empty course can be deleted", sql("select count(*) from courses_tbl where course_ID=%s"%cid)=="0" and "deleted" in al(h), al(h))
 s,h,_=a("Admin/courses.php",{"action":"delete","course_id":"9999","token":tk}); check("deleting a missing course -> message", "no longer exists" in al(h))

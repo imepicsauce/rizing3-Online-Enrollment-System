@@ -1,0 +1,186 @@
+@font-face {font-family: 'DM Serif Display'; src: url('../fonts/dm-serif-display.ttf') format('truetype'); font-display: swap;}
+:root {
+  --ink: #282925; --paper: #f6f5f1; --accent: #a83c17; --muted: #50534f;
+  --rule: #cbc9c1; --serif: 'DM Serif Display', Georgia, serif;
+}
+* {box-sizing: border-box;}
+body {margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif;}
+::selection {background: #ffd0aa; color: var(--ink);}
+a {color: inherit; text-underline-offset: .24em;}
+a:hover {color: var(--accent);}
+:focus-visible {outline: 3px solid #dd692e; outline-offset: 4px;}
+.wrap {width: min(1220px, 89%); margin-inline: auto;}
+.skip {position: absolute; left: 1rem; top: -5rem; background: white; padding: .7rem; z-index: 2;}
+.skip:focus {top: .5rem;}
+.mast {border-bottom: 1px solid var(--rule);}
+.mast .wrap, footer .wrap, nav, .brand, .actions {display: flex; align-items: center;}
+.mast .wrap, footer .wrap {justify-content: space-between; gap: 1rem; padding-block: 1.1rem;}
+.brand {gap: .75rem; font: 1.45rem var(--serif); letter-spacing: -.025em; text-decoration: none;}
+.mark {display:block; width:3rem; height:3rem; object-fit:contain; flex:none;}
+nav {gap: 2rem;}
+nav a, .mast > div > a:not(.brand) {font-size: .9rem; font-weight: 600; text-decoration: none;}
+.portal-link {border: 1px solid #777973; padding: .65rem 1rem;}
+h1, h2, h3, p {margin: 0;}
+h1, h2 {font-family: var(--serif); font-weight: 400; letter-spacing: -.035em;}
+h1 {font-size: clamp(4rem,7.6vw,6rem); line-height: .97;}
+h2 {font-size: clamp(2.2rem,3.4vw,3.4rem); line-height: 1.1;}
+h3 {font-size: 1.16rem; line-height: 1.4;}
+p {color: var(--muted); max-width: 62ch;}
+.actions {gap: 1.4rem; flex-wrap: wrap;}
+.button {display: inline-flex; align-items: center; justify-content: center; padding: .85rem 1.25rem; background: var(--accent); color: white; border: 0; font: 650 1rem/1.4 system-ui, sans-serif; text-decoration: none; cursor: pointer;}
+.button:hover {background: #852b0f; color: white;}
+.arrow::after {content: ''; width: .5rem; height: .5rem; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); margin-left: 1.3rem;}
+footer {border-top: 1px solid var(--rule);}
+footer span {font-family: var(--serif);}
+/* The form comes first in reading and keyboard order. */
+.portal .mast {border-top: 4px solid var(--accent);}
+.login-spread {
+  width: min(1240px, 90%);
+  margin: clamp(2rem, 5vw, 5rem) auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border: 1px solid var(--rule);
+}
+.signin {align-self: center; padding: clamp(2rem, 4.5vw, 5rem);}
+.signin h1 {font-size: clamp(3rem, 4.7vw, 5rem);}
+.signin p {margin: 1rem 0 2rem; max-width: 36ch;}
+.signin form {display: grid;}
+.signin label {font-weight: 650; margin-bottom: .4rem;}
+.signin input:not(.button) {width: 100%; min-width: 0; font: inherit; border: 1px solid #848b84; padding: .8rem; margin-bottom: 1.1rem;}
+.password-input {position: relative;}
+.password-input input:not(.button) {padding-right: 8.25rem;}
+.password-input button {position: absolute; top: .45rem; right: .45rem; padding: .45rem; color: var(--accent); border: 0; background: white; font: 600 .85rem system-ui; cursor: pointer;}
+.signin .button {min-height: 3.2rem;}
+.account-help {margin-top: 2rem; padding-top: 1.15rem; border-top: 1px solid var(--rule); font-size: .94rem;}
+.account-help a {font-weight: 600;}
+.login-photo {position: relative; overflow: hidden; background: #252b27; border-bottom: .55rem solid var(--accent);}
+.login-photo img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
+.login-photo span {position: absolute; inset: auto 0 0; color: white; background: linear-gradient(transparent, #1c211ef2); padding: 4rem 2.3rem 2rem; font: clamp(2rem, 3vw, 3.3rem) var(--serif);}
+@media (max-width: 760px) {
+  .login-spread {display: block; max-width: 36rem;}
+  .login-photo {display: none;}
+}
+@media (max-width: 740px) {
+  .mast .wrap {flex-wrap: wrap;}
+  nav {gap: 1.2rem; flex-wrap: wrap;}
+}
+@media (max-width: 490px) {
+  .mast nav {width: 100%; justify-content: space-between; gap: .5rem;}
+  .mast .wrap {gap: .6rem;}
+  .actions {gap: 1rem;}
+}
+
+/* Public university homepage */
+.home {--accent: #a84018; background: #faf9f6;}
+.home .wrap {width: min(86%, 1440px);}
+.home .mast {background: #292b29; border-top: 2px solid #ca5827; color: white;}
+.home .mast .wrap {padding-block: 1.35rem;}
+.home .mast .brand {font-size: clamp(1.5rem, 2vw, 2.1rem);}
+.home .mast a:hover {color: #ffd0ae;}
+.home .portal-link {border:1px solid #a6a69e; padding:.66rem 1.1rem;}
+.home .mast .portal-link:hover {background:#f8f5ed; color:var(--ink);}
+.campus-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  background: #292b29;
+  color: #faf8f2;
+  min-height: clamp(34rem, calc(100svh - 5.8rem), 58rem);
+}
+.hero-image {position: absolute; inset: 0; z-index: -1; overflow: hidden;}
+.hero-image img {width: 100%; height: 100%; object-fit: cover; object-position: center 48%; filter: grayscale(.9);}
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #1618159c, transparent 32%, #171917c9 67%, #171917fa);
+}
+.hero-panel {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr auto;
+  gap: 2rem 5%;
+  padding-block: 2rem clamp(2rem, 4vw, 4.5rem);
+}
+.hero-year {grid-column: 1 / -1; color: white; font-size: .9rem; font-variant-numeric: tabular-nums;}
+.hero-year::before {content: ""; display: inline-block; width: 2rem; height: 2px; margin-right: .7rem; vertical-align: middle; background: #ffa36b;}
+.campus-hero h1 {align-self: end; font-size: clamp(4rem, 8.8vw, 10rem); line-height: .92;}
+.hero-intro {display: block; margin-bottom: .85rem; font: 500 clamp(1rem, 1.5vw, 1.45rem)/1.2 system-ui, sans-serif; letter-spacing: 0;}
+.hero-name {display: block; padding-left: .55em;}
+.hero-enrollment {align-self: end; padding: 1rem 0 .3rem clamp(1.2rem, 2.4vw, 3rem); border-left: 1px solid #b5b5a9;}
+.hero-enrollment p {max-width: 37ch; color: #faf8f2; font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.45;}
+.hero-enrollment .actions {margin-top: 1.5rem; gap: 1rem 1.35rem;}
+.hero-enrollment .button {background: #ffa36b; color: #232420;}
+.hero-enrollment .button:hover {background: #ffc39c;}
+.hero-link {color: white; font-weight: 600; text-underline-offset: .3em;}
+.hero-link:hover {color: #ffc39c;}
+.programs {display: grid; grid-template-columns: 1fr 1.4fr; gap: 7%; padding-block: clamp(3rem, 5vw, 6rem); border-bottom: 1px solid var(--rule);}
+.programs p {margin-top: 1rem; max-width: 36ch;}
+.program-list {list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink);}
+.program-list li {display: grid; grid-template-columns: minmax(4rem,auto) 1fr; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); align-items: baseline;}
+.program-list span {font-weight: 700; color: var(--accent); overflow-wrap: anywhere;}
+.program-list strong {font: clamp(1.35rem,1.8vw,1.75rem)/1.2 var(--serif);}
+.guide {background: #eeede7; padding-block: clamp(3rem, 5vw, 6rem);}
+.guide-title h2 {font-size: clamp(2.6rem, 4.8vw, 5rem);}
+.guide-title {display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .65rem;}
+.guide-title p {font-size: .92rem;}
+.guide-title strong {font-weight: 650; white-space: nowrap;}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  counter-reset: step;
+}
+.steps li {counter-increment: step; position: relative; margin-top: 1.5rem; padding-right: 2rem;}
+.steps li + li {border-left: 1px solid var(--rule); padding-left: 2rem;}
+.steps li::before {content: counter(step, decimal-leading-zero); color: var(--accent); font: 1.4rem var(--serif);}
+.steps h3 {margin: .4rem 0; font-size: 1.28rem;}
+.steps p {max-width: 38ch;}
+.about {padding-block: clamp(3rem, 5vw, 6rem); background: #e8e8e2;}
+.about-layout {display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center;}
+.about-layout img {width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover;}
+.about-layout h3 {border-top: 1px solid #b3b4ab; padding-top: 1rem; margin-top: 1.4rem;}
+.home footer {border: 0; background: #292d2b; color: white;}
+.home footer .wrap {padding-block: 1.65rem; flex-wrap: wrap;}
+.home footer a:hover {color: #ffbc94;}
+.privacy-content {min-height: 65vh; padding-block: clamp(3rem, 7vw, 7rem);}
+.privacy-content h1 {margin: .5rem 0 2rem; font-size: clamp(3.5rem, 7vw, 6rem);}
+.privacy-content h2 {margin: 2.5rem 0 .7rem; font-size: clamp(1.8rem, 3vw, 2.6rem);}
+.privacy-content p {margin: 0 0 1.2rem; max-width: 75ch; line-height: 1.75;}
+.privacy-content .button {margin-top: 1.2rem;}
+@media (max-width: 740px) {
+  .home .wrap {width: 89%;}
+  .hero-panel {grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; gap: 1.5rem; padding-block: 1.5rem 2rem;}
+  .hero-name {padding-left: 0;}
+  .campus-hero h1 {font-size: clamp(3.3rem, 13vw, 5.8rem);}
+  .hero-enrollment {border-left: 0; border-top: 1px solid #b5b5a9; padding: 1rem 0 0;}
+  .hero-enrollment .actions {margin-top: 1rem;}
+  .programs {grid-template-columns: 1fr; gap: 1.5rem;}
+  .steps, .about-layout {grid-template-columns: 1fr;}
+  .steps li + li {border-left: 0; padding: 1.2rem 0 0; border-top: 1px solid var(--rule);}
+  .about-layout {gap: 2rem;}
+}
+
+.public-calendar {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.2rem;margin:clamp(1.5rem,3vw,2.5rem) 0;}
+.calendar-term {
+  padding: .5rem clamp(1rem, 2.2vw, 2.25rem) 1.3rem;
+  background: #faf9f6;
+  border-top: 3px solid #aaa99f;
+}
+.calendar-term.is-open {background: #292b29; border-color: #f49a61; color: #faf9f6;}
+.calendar-term.is-open header {border-color: #62655f;}
+.calendar-term.is-open header span {color: #ffb786;}
+.calendar-term.is-open dt {color: #dddcd5;}
+.calendar-term .next-date dt, .calendar-term .next-date dd {color: inherit; font-weight: 700;}
+.calendar-term header,.calendar-term dl div {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;}
+.calendar-term header {padding-block:.85rem;border-bottom:1px solid var(--rule);}
+.calendar-term header strong {font:1.6rem var(--serif);}
+.calendar-term header span {color:var(--muted);font-weight:650;}
+.calendar-term dl {margin:.75rem 0 0;}
+.calendar-term dl div {padding:.22rem 0;}
+.calendar-term dt {color:var(--muted);}
+.calendar-term dd {margin:0;font-variant-numeric:tabular-nums;}

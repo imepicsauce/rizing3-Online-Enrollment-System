@@ -1,6 +1,7 @@
 """Suite 1: access control, SQL injection, login/logout, add/delete users and subjects, change password, admin edit."""
 from helpers import *
 import json
+from datetime import datetime, timezone, timedelta
 php_problems = warns
 alerts_raw = alerts
 
@@ -13,11 +14,11 @@ v = client(auto_token=True)
 s, h, _ = v("index.php"); clean_page("login page loads without PHP warnings", s, h)
 s, h, _ = login(v, "admins", "WRONG"); a = alerts(h)
 import json
-check("wrong password shows a well-formed alert saying: User doesn't exist please try again.", len(a) == 1 and json.loads(a[0]) == "User doesn't exist please try again.", str(a))
+check("wrong password shows a well-formed alert saying: User doesn't exist please try again.", len(a) == 1 and a[0] == "User doesn't exist please try again.", str(a))
 s, h, loc = login(v, "x' OR '1'='1", "x' OR '1'='1")
-check("SQL-injection login is rejected", "window.location" not in h and len(alerts(h)) == 1, str(alerts(h)))
+check("SQL-injection login is rejected", s == 200 and len(alerts(h)) == 1, str(alerts(h)))
 s, h, loc = login(v, "admins' -- ", "")
-check("SQL-injection (comment) login is rejected", "window.location" not in h)
+check("SQL-injection (comment) login is rejected", s == 200)
 
 before_users, before_subj = sql("select count(*) from usertbl"), sql("select count(*) from subjecttbl")
 for pth in ADMIN_PAGES + STUDENT_PAGES + ["Admin/deletecurruser.php", "Admin/deletecurrsubj.php"]:
@@ -31,7 +32,7 @@ check("...and nothing was deleted", sql("select count(*) from usertbl") == befor
 print("\n=== B. STUDENT (dennis) ===")
 st = client(auto_token=True)
 s, h, loc = login(st, "dennis", "123456")
-check("student login goes to student home", "student/studentindex.php" in h and "Successfully log in as Student" in h)
+check("student login goes to student home", loc == "student/studentindex.php" and "Successfully log in as Student" in h)
 for pth in STUDENT_PAGES:
     s, h, _ = st(pth); clean_page("student page %s" % pth, s, h)
 s, h, _ = st("student/studentprofile.php")
@@ -54,15 +55,15 @@ st("Admin/deletecurruser.php", {"accid": "2", "token": st_tok}); st("Admin/delet
 check("student POST to delete endpoints deletes nothing", sql("select count(*) from usertbl") == before_users and sql("select count(*) from subjecttbl") == before_subj)
 
 print("-- change password --")
-s, h, _ = st("student/changepass.php", {"opassword": "nope", "password": "a", "password2": "a", "cpass": "x"})
+s, h, _ = st("student/changepass.php", {"token": token(st("student/changepass.php")[1]), "opassword": "nope", "password": "a", "password2": "a", "cpass": "x"})
 check("wrong old password -> alert", any("wrong" in x for x in alerts(h)), str(alerts(h)))
-s, h, _ = st("student/changepass.php", {"opassword": "123456", "password": "aaa", "password2": "bbb", "cpass": "x"})
+s, h, _ = st("student/changepass.php", {"token": token(st("student/changepass.php")[1]), "opassword": "123456", "password": "aaa", "password2": "bbb", "cpass": "x"})
 check("mismatched new passwords -> visible alert (was silent)", any("do not match" in x for x in alerts(h)), str(alerts(h)))
 check("mismatch did not change the password", can_login("dennis", "123456"))
-s, h, _ = st("student/changepass.php", {"opassword": "123456", "password": "newpass1", "password2": "newpass1", "cpass": "x"})
-check("correct change -> alert + clean redirect to profile (no stray ')')", "studentprofile.php" in h and "')</script>" not in h and "window.location=\"studentprofile.php\"" in h, h[-160:])
+s, h, loc = st("student/changepass.php", {"token": token(st("student/changepass.php")[1]), "opassword": "123456", "password": "newpass1", "password2": "newpass1", "cpass": "x"})
+check("correct change -> alert + clean redirect to profile (no stray ')')", s == 303 and loc == "studentprofile.php" and "updated" in al(h), loc)
 check("password really changed (new one logs in, old one does not)", can_login("dennis", "newpass1") and not can_login("dennis", "123456"))
-st("student/changepass.php", {"opassword": "newpass1", "password": "123456", "password2": "123456", "cpass": "x"})
+st("student/changepass.php", {"token": token(st("student/changepass.php")[1]), "opassword": "newpass1", "password": "123456", "password2": "123456", "cpass": "x"})
 check("password restored for later tests", can_login("dennis", "123456"))
 
 print("-- logout --")
@@ -75,7 +76,7 @@ check("after logout the student pages are locked again", s == 302)
 print("\n=== C. ADMIN ===")
 ad = client(auto_token=True)
 s, h, loc = login(ad, "admins", "admins")
-check("admin login goes to admin home", "Admin/adminindex.php" in h and "Administrator" in h)
+check("admin login goes to admin home", loc == "Admin/adminindex.php" and "Administrator" in h)
 for pth in ADMIN_PAGES:
     s, h, _ = ad(pth); clean_page("admin page %s" % pth, s, h)
 s, h, _ = ad("Admin/addnewuser.php")
@@ -116,26 +117,33 @@ u = {"username": "tester1", "password": "pw1234", "snum": "2026-001", "course": 
      "gender": "male", "bdate": "2004-05-06", "address": "Roxas", "cnumber": "09123456789", "email": "t@example.com", "fathername": "F", "mothername": "M",
      "guardianname": "G", "bplace": "Roxas", "cstatus": "single", "elemschool": "E", "yrgradelem": "2016", "hschool": "H", "yrgradhs": "2020",
      "lastschool": "L", "yrlast": "2022", "address2": "Roxas", "register": "x"}
-s, h, _ = ad("Admin/addnewuser.php", u); check("add user succeeds", "Successfully Created new account" in h and not php_problems(h), str(php_problems(h)[:1]))
-check("success message no longer prints a stray number", "Successfully Created new account '" in h or "Successfully Created new account\"" in h)
-check("account + profile are linked correctly", sql("select count(*) from usertbl u join studenttbl s on s.accountID=u.ID where u.username='tester1' and s.studnum='2026-001' and s.lname='Student' and s.course='bsit' and s.birthdate='2004-05-06'") == "1")
-nu, ns = sql("select count(*) from usertbl"), sql("select count(*) from studenttbl")
-s, h, _ = ad("Admin/addnewuser.php", u); check("duplicate username -> friendly alert, no fatal error", any("username is already taken" in x for x in alerts(h)) and not php_problems(h), str(alerts(h)) + str(php_problems(h)[:1]))
-check("...and no half-created account is left behind", sql("select count(*) from usertbl") == nu and sql("select count(*) from studenttbl") == ns)
-u2 = dict(u, username="tester2"); s, h, _ = ad("Admin/addnewuser.php", u2)
-check("duplicate student number -> friendly alert, no fatal error", any("student number is already registered" in x for x in alerts(h)) and not php_problems(h), str(alerts(h)))
-check("...and the new login account was rolled back (no orphan 'tester2')", sql("select count(*) from usertbl where username='tester2'") == "0" and sql("select count(*) from usertbl") == nu)
-u3 = dict(u, username="o'brien \"x\" <b>", snum="2026-777", fname="O'Brien"); s, h, _ = ad("Admin/addnewuser.php", u3)
-check("names with quotes and HTML are stored safely", sql("select count(*) from studenttbl where studnum='2026-777' and fname=\"O'Brien\"") == "1" and not php_problems(h))
+s, h, _ = ad("Admin/addnewuser.php", u)
+student_id = re.search(r"Student ID: ([0-9]{2}-[0-9]{4})\.", al(h)).group(1)
+prefix = datetime.now(timezone(timedelta(hours=8))).strftime("%y-")
+check("first registration gets the first ID of the Manila calendar year", student_id == prefix + "0001")
+check("account and profile share the assigned ID", sql(f"select count(*) from usertbl u join studenttbl s on s.accountID=u.ID where u.username='{student_id}' and s.studnum=u.username and s.birthdate='2004-05-06'") == "1")
+s, h, _ = ad("Admin/addnewuser.php", dict(u, fname="O'Brien"))
+second_id = re.search(r"Student ID: ([0-9]{2}-[0-9]{4})\.", al(h)).group(1)
+check("another registration gets the next ID", int(second_id[3:]) == int(student_id[3:]) + 1)
+check("names with quotes are preserved", sql(f"select fname from studenttbl where studnum='{second_id}'") == "O'Brien")
+
+sql(f"insert into usertbl (username,password,fullname,user_type) values ('{prefix}0003','pw','Existing staff','faculty')")
+_, h, _ = ad("Admin/addnewuser.php", u)
+check("registration skips a number already used for sign-in", f"Student ID: {prefix}0004." in al(h))
+sql("update student_id_sequence set last_issued=9999")
+accounts = sql("select count(*) from usertbl")
+_, h, _ = ad("Admin/addnewuser.php", u)
+check("annual limit keeps IDs four digits without creating a partial account",
+      "All student IDs" in al(h) and sql("select count(*) from usertbl") == accounts)
 
 print("-- delete user --")
-sql("insert into student_subject (studentID,subjects,totalunits,approved) values ('2026-001','IT201',2,0)")
-sid = sql("select ID from studenttbl where studnum='2026-001'"); tok = token(ad("Admin/userreg.php")[1])
-ad("Admin/deletecurruser.php?accid=" + sid); check("GET delete does nothing", sql("select count(*) from studenttbl where studnum='2026-001'") == "1")
-ad("Admin/deletecurruser.php", {"accid": sid}); check("POST without token does nothing", sql("select count(*) from studenttbl where studnum='2026-001'") == "1")
+sql(f"insert into student_subject (studentID,subjects,totalunits,approved) values ('{student_id}','IT201',2,0)")
+sid = sql(f"select ID from studenttbl where studnum='{student_id}'"); tok = token(ad("Admin/userreg.php")[1])
+ad("Admin/deletecurruser.php?accid=" + sid); check("GET delete does nothing", sql(f"select count(*) from studenttbl where studnum='{student_id}'") == "1")
+ad("Admin/deletecurruser.php", {"accid": sid}); check("POST without token does nothing", sql(f"select count(*) from studenttbl where studnum='{student_id}'") == "1")
 s, h, _ = ad("Admin/deletecurruser.php", {"accid": sid, "token": tok})
-check("POST with the right token deletes the account (was a fatal error)", sql("select count(*) from usertbl where username='tester1'") == "0" and "Successfully Removed" in h and not php_problems(h))
-check("...its profile and enrollment forms are removed with it", sql("select count(*) from studenttbl where studnum='2026-001'") == "0" and sql("select count(*) from student_subject where studentID='2026-001'") == "0")
+check("POST with the right token deletes the account (was a fatal error)", sql(f"select count(*) from usertbl where username='{student_id}'") == "0" and "Successfully Removed" in h and not php_problems(h))
+check("...its profile and enrollment forms are removed with it", sql(f"select count(*) from studenttbl where studnum='{student_id}'") == "0" and sql(f"select count(*) from student_subject where studentID='{student_id}'") == "0")
 s, h, _ = ad("Admin/deletecurruser.php", {"accid": "999999", "token": tok}); check("deleting a non-existent account is handled", "no longer exists" in h and not php_problems(h))
 admin_id = sql("select ID from usertbl where username='admins'")
 ad("Admin/deletecurruser.php", {"accid": admin_id, "token": tok}); check("an admin account can never be deleted through this endpoint", sql("select count(*) from usertbl where username='admins'") == "1")

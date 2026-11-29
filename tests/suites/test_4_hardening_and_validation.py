@@ -36,10 +36,13 @@ def tryadd(msg,**kw):
     s,h,_=a("Admin/addnewuser.php",sp(token=tk,**kw)); ok=(msg in al(h)) and sql("select count(*) from usertbl where username='val1'")=="0"; return ok,al(h)
 for name,kw,msg in [("bad email",{"email":"not-an-email"},"email address is not valid"),("short phone",{"cnumber":"123"},"7 to 11 digits"),("letters in phone",{"cnumber":"0912abc4567"},"7 to 11 digits"),
     ("future birth date",{"bdate":"2999-01-01"},"valid birth date"),("impossible date",{"bdate":"2005-02-31"},"valid birth date"),("no first name",{"fname":""},"First name"),("no address",{"address":""},"Address is required"),
+    ("long address", {"address":"字"*501}, "500 characters"), ("long full name", {"fname":"a"*50,"lname":"b"*50}, "100 characters"),
     ("no gender",{"gender":""},"gender"),("bad civil status",{"cstatus":"x"},"civil status"),("no year level",{"yrlvlsec":""},"Year Level")]:
     ok,m=tryadd(msg,**kw); check("rejected: "+name,ok,m)
-s,h,_=a("Admin/addnewuser.php",sp(token=tk,email="",cnumber="",bdate="")); check("empty optional fields (email, phone, birth date) are accepted", "Successfully Created" in al(h), al(h))
-sid=sql("select ID from studenttbl where studnum='2026-101'")
+s,h,_=a("Admin/addnewuser.php",sp(token=tk,email="",cnumber="",bdate="")); check("birthdate is required", "Enter a birthdate" in al(h), al(h))
+s,h,_=a("Admin/addnewuser.php",sp(token=tk,email="",cnumber="")); check("email and phone are optional", "Student ID:" in al(h), al(h))
+student_id = re.search(r"Student ID: ([0-9]{2}-[0-9]{4})\.", al(h)).group(1)
+sid=sql(f"select ID from studenttbl where studnum='{student_id}'")
 e=token(a("Admin/edituser.php?id="+sid)[1])
 s,h,_=a("Admin/edituser.php",sp(id=sid,save="x",token=e,email="bad@",password="")); check("edit page applies the same rules", "email address is not valid" in al(h))
 s,h,_=a("Admin/edituser.php",sp(id=sid,save="x",token=e,email="ok@e.com",password="")); check("valid edit still saves", "updated" in al(h))
@@ -53,8 +56,11 @@ check("config/db.local.php is git-ignored", "config/db.local.php" in open(os.pat
 check("an example settings file ships with the project", os.path.isfile(os.path.join(REPO, "config", "db.local.example.php")))
 
 section("home pages")
-s,h,_=a("Admin/adminindex.php"); pend=sql("select count(*) from student_subject where approved=0")
-check("admin home: no lorem ipsum, shows the real pending count, no warnings", "Nam scelerisque" not in h and ("%s form(s) are waiting"%pend) in h and not warns(h), warns(h))
+s,h,_=a("Admin/adminindex.php"); pend=sql("select count(*) from student_subject where approved=0 and school_year='2026 - 2027'")
+check("admin home: no lorem ipsum, shows the real pending count, no warnings", "Nam scelerisque" not in h and ("%s pending form"%pend) in h and not warns(h), warns(h))
+check("default approvals exclude the historical pending form", "2014-052" not in a("Admin/approvals.php")[1])
+check("historical forms can be found by ID across years", "File Organization" in a("Admin/approvals.php?year=&semester=&q=2014-052")[1])
+check("queue search can return an empty result", "No forms match" in a("Admin/approvals.php?year=&semester=&q=missing-student")[1])
 d=client(); LOGIN(d,"dennis","123456"); s,h,_=d("student/studentindex.php")
 check("student home: how-to-enroll steps with working links", "How to Enroll" in h and 'href="curriculum.php"' in h and 'href="enroll.php"' in h and 'href="report.php"' in h and "Nam scelerisque" not in h and 'href="#"' not in h)
 check("footer shows the current year", ("Copyright %s"%datetime.date.today().year) in h)
