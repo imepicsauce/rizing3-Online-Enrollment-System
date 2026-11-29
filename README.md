@@ -45,7 +45,7 @@ database/            online_enroll.sql (InnoDB tables with foreign keys)
 ## Original notes
 ```
 event driven programming:
-jpcollege, most pages working na
+Rizing University enrollment portal
 
 Missing:
 - File Structure

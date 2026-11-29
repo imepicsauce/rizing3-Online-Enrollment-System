@@ -145,8 +145,13 @@ footer span {font-family: var(--serif);}
 .about-layout img {width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover;}
 .about-layout h3 {border-top: 1px solid #b3b4ab; padding-top: 1rem; margin-top: 1.4rem;}
 .home footer {border: 0; background: #292d2b; color: white;}
-.home footer .wrap {padding-block: 1.65rem;}
+.home footer .wrap {padding-block: 1.65rem; flex-wrap: wrap;}
 .home footer a:hover {color: #ffbc94;}
+.privacy-content {min-height: 65vh; padding-block: clamp(3rem, 7vw, 7rem);}
+.privacy-content h1 {margin: .5rem 0 2rem; font-size: clamp(3.5rem, 7vw, 6rem);}
+.privacy-content h2 {margin: 2.5rem 0 .7rem; font-size: clamp(1.8rem, 3vw, 2.6rem);}
+.privacy-content p {margin: 0 0 1.2rem; max-width: 75ch; line-height: 1.75;}
+.privacy-content .button {margin-top: 1.2rem;}
 @media (max-width: 740px) {
   .home .wrap {width: 89%;}
   .hero-panel {grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; gap: 1.5rem; padding-block: 1.5rem 2rem;}

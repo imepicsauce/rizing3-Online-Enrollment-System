@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/enrollment_calendar.php';
 require_once __DIR__ . '/config/connection.php';
+$school = require __DIR__ . '/config/school.php';
 $programs = null;
 $windows = [];
 try {
@@ -97,11 +98,12 @@ try {
             <img src="assets/img/library.webp" alt="" width="900" height="600" loading="lazy">
             <div>
                 <h2 id="about-heading">About Rizing</h2>
-                <h3>Our vision</h3><p>Vision statement forthcoming.</p>
-                <h3>Our mission</h3><p>Mission statement forthcoming.</p>
+                <p><?= h($school['description']) ?></p>
+                <h3>Our vision</h3><p><?= h($school['vision']) ?></p>
+                <h3>Our mission</h3><p><?= h($school['mission']) ?></p>
             </div>
         </div>
     </section>
 </main>
-<footer><div class="wrap"><span>Rizing University</span><a href="portal.php">Student &amp; staff portal</a></div></footer>
+<footer><div class="wrap"><span>Rizing University</span><span><?= h($school['address']) ?></span><a href="privacy.php">Privacy notice</a><a href="portal.php">Student &amp; staff portal</a></div></footer>
 </body></html>
