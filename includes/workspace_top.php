@@ -31,6 +31,7 @@ $activePage = $parentPages[$current] ?? $current;
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= h($pageTitle) ?> · Rizing University</title>
+<link rel="icon" type="image/png" href="../assets/img/crest-orange.png">
 <link rel="stylesheet" href="../assets/css/workspace.css">
 <link rel="stylesheet" href="../assets/css/feedback.css">
 <link rel="stylesheet" href="../assets/css/motion.css">
@@ -38,7 +39,7 @@ $activePage = $parentPages[$current] ?? $current;
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="bar">
-<a class="brand" href="<?= $home ?>"><span class="mark" aria-hidden="true">RU</span>Rizing University</a>
+<a class="brand" href="<?= $home ?>"><img class="mark" src="../assets/img/crest-white.png" width="48" height="48" alt="">Rizing University</a>
 <span class="identity">
 <?php if ($headerStudent) { ?>
 <span class="student-identity"><strong><?= h(student_fullname($headerStudent)) ?></strong><span>Student ID <?= h($headerStudent['studnum']) ?></span></span>
@@ -57,7 +58,7 @@ foreach ($navigation as $url => $label) {
 <?php } ?>
 </nav>
 <main id="main">
-<header class="print-mast"><b>RU</b> Rizing University</header>
+<header class="print-mast"><img src="../assets/img/crest-orange.png" width="44" height="44" alt=""> Rizing University</header>
 <div class="context"><?= $workspaceName ?> <span>Academic year <?= h(SCHOOL_YEAR) ?></span></div>
 <h1><?= h($pageTitle) ?></h1>
 <?php render_notices(); ?>

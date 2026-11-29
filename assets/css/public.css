@@ -16,7 +16,7 @@ a:hover {color: var(--accent);}
 .mast .wrap, footer .wrap, nav, .brand, .actions {display: flex; align-items: center;}
 .mast .wrap, footer .wrap {justify-content: space-between; gap: 1rem; padding-block: 1.1rem;}
 .brand {gap: .75rem; font: 1.45rem var(--serif); letter-spacing: -.025em; text-decoration: none;}
-.mark {display: grid; place-items: center; width: 2.7rem; height: 2.95rem; background: var(--accent); color: white; font: 1.35rem var(--serif); clip-path: polygon(0 0,100% 0,100% 80%,50% 100%,0 80%); padding-bottom: .24rem;}
+.mark {display:block; width:3rem; height:3rem; object-fit:contain; flex:none;}
 nav {gap: 2rem;}
 nav a, .mast > div > a:not(.brand) {font-size: .9rem; font-weight: 600; text-decoration: none;}
 .portal-link {border: 1px solid #777973; padding: .65rem 1rem;}

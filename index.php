@@ -22,6 +22,7 @@ try {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rizing University · Enrollment</title>
+<link rel="icon" type="image/png" href="assets/img/crest-orange.png">
 <link rel="stylesheet" href="assets/css/public.css">
 <link rel="stylesheet" href="assets/css/motion.css">
 </head>
@@ -29,7 +30,7 @@ try {
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
     <div class="wrap">
-        <a class="brand" href="./"><span class="mark" aria-hidden="true">RU</span><span>Rizing University</span></a>
+        <a class="brand" href="./"><img class="mark" src="assets/img/crest-white.png" width="48" height="48" alt=""><span>Rizing University</span></a>
         <nav aria-label="Main navigation">
             <a href="#programs">Academics</a>
             <a href="#university">The university</a>

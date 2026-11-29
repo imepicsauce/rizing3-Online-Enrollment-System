@@ -91,12 +91,13 @@ if (isset($_POST['submit'])) {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal sign in · Rizing University</title>
+<link rel="icon" type="image/png" href="assets/img/crest-orange.png">
 <link rel="stylesheet" href="assets/css/public.css">
 <link rel="stylesheet" href="assets/css/feedback.css">
 <link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body class="portal">
-<header class="mast"><div class="wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">RU</span>Rizing University</a><a href="./">University home</a></div></header>
+<header class="mast"><div class="wrap"><a class="brand" href="./"><img class="mark" src="assets/img/crest-orange.png" width="48" height="48" alt="">Rizing University</a><a href="./">University home</a></div></header>
 <main class="login-spread">
 <section class="signin" aria-labelledby="login-title">
 <h1 id="login-title">Portal sign in</h1>
