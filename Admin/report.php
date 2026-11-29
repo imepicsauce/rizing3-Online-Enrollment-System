@@ -19,7 +19,7 @@ $stmt->bind_param('ssssii', $year, $year, $semester, $semester, $approved, $appr
 $stmt->execute();
 $result = $stmt->get_result();
 
-$pageTitle = 'Enrollment report';
+$pageTitle = 'Enrollment Report';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <form class="toolbar registrar-filters no-print" method="get">
@@ -30,19 +30,19 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php foreach ($semesters as $value) { ?><option value="<?= h($value) ?>" <?= $value === $semester ? 'selected' : '' ?>><?= h($value) ?></option><?php } ?>
 </select></label>
 <label>Status <select name="status"><option value="">All statuses</option><option value="pending" <?= $approved === 0 ? 'selected' : '' ?>>Pending</option><option value="approved" <?= $approved === 1 ? 'selected' : '' ?>>Approved</option></select></label>
-<button>Apply filters</button><a href="report.php">Clear</a>
+<button>Apply Filters</button><a href="report.php">Clear</a>
 </form>
 <p><?= h($year ?: 'All years') ?> · <?= h($semester ?: 'All semesters') ?> · <?= $approved === -1 ? 'All statuses' : ($approved ? 'Approved' : 'Pending') ?></p>
-<div class="actions no-print"><button class="secondary" onclick="window.print()">Print report</button></div>
+<div class="actions no-print"><button class="secondary" onclick="window.print()">Print Report</button></div>
 <p>Generated <?= h(date('F j, Y g:i A')) ?></p>
 
 	<div>
 		<div class="scroll"><table>
 			<thead><tr>
 				<th>#</th>
-				<th>Student No.</th>
-				<th>Student Name</th>
-				<th>Course / Year</th>
+				<th>Student no.</th>
+				<th>Student name</th>
+				<th>Course / year</th>
 				<th>Subjects</th>
 				<th>Units</th>
 				<th>Semester</th>

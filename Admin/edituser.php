@@ -95,7 +95,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 	<form class='cmxform' method='POST'>
 		<input type="hidden" name="id" value="<?php echo (int)$id; ?>">
 		<?php include(__DIR__ . '/includes/student_form.php'); ?>
-		<div class="actions"><input type='submit' name='save' value='Save changes'>&nbsp;&nbsp;
+		<div class="actions"><input type='submit' name='save' value='Save Changes'>&nbsp;&nbsp;
 		<a href="userreg.php">Cancel</a></div>
 	</form>
 

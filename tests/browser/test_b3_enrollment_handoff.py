@@ -6,7 +6,7 @@ from helpers import BASE, check, finish, sql
 
 def sign_in(page, username, password, destination):
     page.goto(BASE)
-    page.get_by_role("link", name="Portal sign in", exact=True).click()
+    page.get_by_role("link", name="Portal Sign In", exact=True).click()
     page.fill("[name=username]", username)
     page.fill("[name=password]", password)
     page.click("[name=submit]")
@@ -22,7 +22,7 @@ def submit_enrollment(student):
     student.click("[name=register]")
     check("review identifies the selected subject by title and code", student.locator(".review-subject").inner_text().splitlines() == ["Introductory lab", "0"])
     check("preview charges three units and one lab fee", "4,638.00" in student.inner_text("body"))
-    student.get_by_role("button", name="Edit selection").click()
+    student.get_by_role("button", name="Edit Selection").click()
     student.wait_for_url("**/enroll.php")
     check("editing the review preserves the selected subject and live units",
           student.input_value("#sem") == "2nd Sem" and student.is_checked("input[value='0']") and "3 units" in student.inner_text("#units"))
@@ -46,7 +46,7 @@ with sync_playwright() as playwright:
     sign_in(admin, "admins", "admins", "adminindex.php")
     student.goto(BASE)
     student.emulate_media(reduced_motion="no-preference")
-    student.get_by_role("link", name="Enrollment guide", exact=True).click()
+    student.get_by_role("link", name="Enrollment Guide", exact=True).click()
     student.wait_for_url("**/#enrollment")
     check("enrollment guide anchor uses smooth scrolling", student.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "smooth")
     student.emulate_media(reduced_motion="reduce")
@@ -54,7 +54,7 @@ with sync_playwright() as playwright:
     # Preserve the published dates to verify a partial migration, including existing records.
     sql("DROP TABLE student_id_sequence, faculty_subject")
     sql("ALTER TABLE usertbl DROP COLUMN must_change_password")
-    student.get_by_role("link", name="Create student account", exact=True).click()
+    student.get_by_role("link", name="Create Student Account", exact=True).click()
     for field, value in {"bdate":"2004-05-06", "yrlvlsec":"I-1", "fname":"Sam", "lname":"Rivera", "address":"Roxas"}.items():
         student.fill("[name=" + field + "]", value)
     student.select_option("[name=course]", "bsit")
@@ -102,7 +102,7 @@ with sync_playwright() as playwright:
           header.locator("strong").inner_text() == "Sam Rivera" and student_id in header.inner_text())
     check("student report resolves the subject title", "0 - Introductory lab" in student.inner_text("body"))
     student.locator("summary", has_text="Cancel").click()
-    student.get_by_role("button", name="Cancel enrollment").click()
+    student.get_by_role("button", name="Cancel Enrollment").click()
     student.wait_for_selector("text=You have not submitted an enrollment form yet.")
     row.get_by_role("button", name="Approve").click()
     admin.wait_for_selector("table.data-table")
@@ -113,7 +113,7 @@ with sync_playwright() as playwright:
     submit_enrollment(student)
     admin.reload()
     row.get_by_role("button", name="Approve").click()
-    row.get_by_role("button", name="Set to pending").wait_for()
+    row.get_by_role("button", name="Set to Pending").wait_for()
     student.goto(BASE + "student/report.php")
     check("student sees approval and cancellation is locked",
           "Approved" in student.inner_text("body") and student.locator(".confirm-action").count() == 0)
@@ -123,12 +123,12 @@ with sync_playwright() as playwright:
           row.locator("td").nth(4).inner_text() == "0" and row.locator("td").nth(5).inner_text() == "3"
           and row.locator("td").last.inner_text() == "Approved")
     admin.select_option("[name=status]", "pending")
-    admin.get_by_role("button", name="Apply filters").click()
+    admin.get_by_role("button", name="Apply Filters").click()
     admin.wait_for_url("**/report.php?**")
     check("pending filter excludes the approved form", admin.locator("tr", has_text=student_id).count() == 0)
     admin.select_option("[name=status]", "approved")
     admin.select_option("[name=semester]", label="2nd Sem")
-    admin.get_by_role("button", name="Apply filters").click()
+    admin.get_by_role("button", name="Apply Filters").click()
     admin.locator("tr", has_text=student_id).wait_for()
     admin.emulate_media(media="print")
     student.emulate_media(media="print")
@@ -136,7 +136,7 @@ with sync_playwright() as playwright:
         check("print view includes the Rizing University masthead",
               report.locator(".print-mast").is_visible() and "Rizing University" in report.locator(".print-mast").inner_text())
     check("printed report retains its filter context", "2nd Sem · Approved" in admin.inner_text("main")
-          and not admin.get_by_role("button", name="Apply filters").is_visible())
+          and not admin.get_by_role("button", name="Apply Filters").is_visible())
     check("registrar workflow uses no native dialogs", not messages)
     browser.close()
 finish()

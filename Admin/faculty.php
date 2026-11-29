@@ -35,16 +35,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $staff = $conn->query("SELECT ID,fullname,username FROM usertbl WHERE user_type='faculty' ORDER BY fullname")->fetch_all(MYSQLI_ASSOC);
 $subjects = $conn->query("SELECT s.ID,s.subjectcode,s.subjecttitle,f.facultyID FROM subjecttbl s LEFT JOIN faculty_subject f ON f.subjectID=s.ID WHERE s.course_con IN (SELECT course_code FROM courses_tbl WHERE is_offered=1) ORDER BY subjectcode");
-$pageTitle = 'Faculty access';
+$pageTitle = 'Faculty Access';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <p>Faculty can view schedules for assigned subjects. Only registrars can manage records or approve enrollments.</p>
 <h2>Add faculty member</h2><form class="toolbar registrar-filters" method="post"><?= csrf_field() ?>
 <label>Full name <input name="name" required maxlength="100"></label><label>Username <input name="login" maxlength="50" required></label>
-<label>Password <input type="password" name="password" minlength="10" required autocomplete="new-password"></label><button name="create">Add faculty</button></form>
+<label>Password <input type="password" name="password" minlength="10" required autocomplete="new-password"></label><button name="create">Add Faculty</button></form>
 <h2>Teaching assignments</h2>
 <?php while ($subject = $subjects->fetch_assoc()) { ?>
 <form method="post" class="term faculty-assignment"><?= csrf_field() ?><input type="hidden" name="subject" value="<?= (int)$subject['ID'] ?>">
 <label><?= h($subject['subjectcode'].' · '.$subject['subjecttitle']) ?> <select name="faculty"><option value="0">Unassigned</option>
 <?php foreach ($staff as $person) { ?><option value="<?= (int)$person['ID'] ?>" <?= $person['ID']==$subject['facultyID']?'selected':'' ?>><?= h($person['fullname'].' ('.$person['username'].')') ?></option><?php } ?>
-</select></label><button aria-label="Save assignment for <?= h($subject['subjectcode']) ?>">Save assignment</button></form><?php } require __DIR__ . '/../includes/workspace_bottom.php'; ?>
+</select></label><button aria-label="Save Assignment for <?= h($subject['subjectcode']) ?>">Save Assignment</button></form><?php } require __DIR__ . '/../includes/workspace_bottom.php'; ?>

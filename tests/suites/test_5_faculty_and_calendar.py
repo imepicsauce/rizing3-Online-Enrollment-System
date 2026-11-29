@@ -70,14 +70,14 @@ check("closing day accepts submissions", sql("SELECT COUNT(*) FROM student_subje
 record = sql("SELECT ID FROM student_subject")
 home = "student/studentindex.php"
 check("pending student gets a direct form link as the main action",
-      f'class="btn" href="report.php#form-{record}">View submitted form' in student(home)[1])
+      f'class="btn" href="report.php#form-{record}">View Submitted Form' in student(home)[1])
 sql("UPDATE student_subject SET approved=1")
 check("approved student sees their approved enrollment",
-      f'class="btn" href="report.php#form-{record}">View approved enrollment' in student(home)[1])
+      f'class="btn" href="report.php#form-{record}">View Approved Enrollment' in student(home)[1])
 sql("UPDATE student_subject SET approved=0")
 admin(calendar, {"semester":"2nd Sem", "starts":offset(-2), "adjustment":offset(-1), "ends":offset(2), "token":calendar_token})
 check("another eligible semester takes priority over an already submitted semester",
-      'class="btn" href="enroll.php?sem=2nd%20Sem">Choose subjects' in student(home)[1])
+      'class="btn" href="enroll.php?sem=2nd%20Sem">Choose Subjects' in student(home)[1])
 publish(-5, -3, -1)
 report = "student/report.php"
 student(report, {"token":token(student(report)[1]), "cancel_form":record})

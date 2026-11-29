@@ -73,7 +73,7 @@ def login(c, user, password):
 def can_login(user, password):
     """True if these credentials log in (checked with a fresh session)."""
     s, h, _ = login(client(), user, password)
-    return s == 303 and "Successfully log in" in h
+    return s == 303 and "Successfully signed in" in h
 
 
 # ---------- reading pages ----------

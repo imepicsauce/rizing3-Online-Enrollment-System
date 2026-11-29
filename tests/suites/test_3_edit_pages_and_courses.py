@@ -29,7 +29,7 @@ s,h,_=a("Admin/userreg.php"); check("user list has EDIT link for the new student
 section("edit student")
 s,h,_=a("Admin/edituser.php?id="+sid); tk=token(h)
 check("edit form is pre-filled (name, email, course, year-graduated, birthdate)", all(x in h for x in ['value="Tee"','value="t3@e.com"','value="2005-01-02"']) and re.search(r"<option value='2016' selected",h) and re.search(r'value="bsit" selected',h) and not warns(h), warns(h))
-check("password box empty, labelled Reset Password", 'Reset Password' in h and 'type=\'password\'' in h)
+check("password box empty, labelled Reset password", 'Reset password' in h and 'type=\'password\'' in h)
 s,h,_=a("Admin/edituser.php?id=99999"); check("unknown student -> friendly message + redirect", "not found" in al(h))
 s,h,_=a("Admin/edituser.php",student_post(id=sid,save="x",fname="Hack",username="tester3",password="")); check("save without token rejected", "expired" in al(h) and sql("select fname from studenttbl where ID=%s"%sid)=="Tee")
 old=sql("select password from usertbl where username='tester3'")
@@ -51,7 +51,7 @@ s,h,_=a("Admin/edituser.php?id=1"); check("admin accounts cannot be opened throu
 section("subjects: add / edit / guards")
 s,h,_=a("Admin/addnewsubj.php"); tk=token(h)
 sp={"course":"bsit","stitle":"Edit Me","scode":"ED1","cdescription":"d","numunits":"3","sroom":"","stime":"","sday":"","sinstructor":"","register":"x","token":tk}
-s,h,_=a("Admin/addnewsubj.php",sp); check("add subject (room/day/time/instructor may be blank now)", "Successfully Created" in al(h), al(h))
+s,h,_=a("Admin/addnewsubj.php",sp); check("add subject (room/day/time/instructor may be blank now)", "Successfully created" in al(h), al(h))
 subid=sql("select ID from subjecttbl where subjectcode='ED1'")
 s,h,_=a("Admin/subjectreg.php"); check("subject list has EDIT link", f"editsubject.php?id={subid}" in h and not warns(h))
 s,h,_=a("Admin/editsubject.php?id="+subid); tk=token(h); check("edit subject form pre-filled", 'value="Edit Me"' in h and 'value="ED1"' in h and not warns(h), warns(h))
@@ -94,7 +94,7 @@ s,h,_=a("Admin/subjectreg.php"); tk=token(h); it201=sql("select ID from subjectt
 s,h,_=a("Admin/deletecurrsubj.php",{"accid":it201,"token":tk}); check("subject used in a form cannot be deleted (friendly message)", "used in" in al(h) and sql("select count(*) from subjecttbl where subjectcode='IT201'")=="1", al(h))
 s,h,_=a("Admin/editsubject.php?id="+it201); etk=token(h)
 s,h,_=a("Admin/editsubject.php",{"id":it201,"save":"x","token":etk,"course":"bsit","scode":"IT201X","stitle":"File Organization","numunits":"2"}); check("subject used in a form cannot be renamed", "cannot be changed" in al(h) and sql("select count(*) from subjecttbl where subjectcode='IT201'")=="1", al(h))
-s,h,_=a("Admin/deletecurrsubj.php",{"accid":subid,"token":tk}); check("unused subject can be deleted", "Successfully Removed" in al(h) and sql("select count(*) from subjecttbl where ID=%s"%subid)=="0", al(h))
+s,h,_=a("Admin/deletecurrsubj.php",{"accid":subid,"token":tk}); check("unused subject can be deleted", "Successfully removed" in al(h) and sql("select count(*) from subjecttbl where ID=%s"%subid)=="0", al(h))
 
 section("courses")
 s,h,_=a("Admin/courses.php"); tk=token(h); check("courses page lists BSIT/BSCS with counts, no warnings", s==200 and "BSIT" in h and "BSCS" in h and not warns(h), warns(h))

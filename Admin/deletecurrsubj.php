@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accid'])) {
 			$stmt = $conn->prepare("DELETE FROM subjecttbl WHERE ID = ?");
 			$stmt->bind_param("i", $subjectID);
 			$stmt->execute();
-			notify_user($stmt->affected_rows > 0 ? 'Successfully Removed the selected subject' : 'That subject no longer exists', $stmt->affected_rows > 0);
+			notify_user($stmt->affected_rows > 0 ? 'Successfully removed the selected subject' : 'That subject no longer exists', $stmt->affected_rows > 0);
 		}
 	}
 }

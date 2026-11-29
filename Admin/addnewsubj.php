@@ -20,7 +20,7 @@ if (isset($_POST['register'])) {
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 			$stmt->bind_param("sssssssiisss", $v['scode'], $v['stitle'], $units, $v['sroom'], $v['stime'], $v['sinstructor'], $v['sday'], $islab, $istut, $v['cdescription'], $v['course'], $v['semester']);
 			$stmt->execute();
-			notify_user('Successfully Created new Subject', true);
+			notify_user('Successfully created a new subject', true);
 			redirect_to('subjectreg.php');
 		} catch (mysqli_sql_exception $e) {
 			$error = ($e->getCode() == 1062) ? 'That subject code already exists.' : 'The subject could not be saved.';
@@ -29,14 +29,14 @@ if (isset($_POST['register'])) {
 	notify_user($error);
 }
 
-$pageTitle = 'Add subject';
+$pageTitle = 'Add Subject';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 
 
 	<form class='cmxform' method='POST'>
 		<?php include(__DIR__ . '/includes/subject_form.php'); ?>
-		<div class="actions"><input type='submit' name='register' value='Add new subject'>&nbsp;&nbsp;
+		<div class="actions"><input type='submit' name='register' value='Add New Subject'>&nbsp;&nbsp;
 		<a href="subjectreg.php">Cancel</a></div>
 	</form>
 

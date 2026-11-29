@@ -54,8 +54,8 @@ function student_term_timing(array $term): string {
 
 function student_term_action(string $semester, array $term): array {
     if ($term['formID']) {
-        return [$term['status'] === 'Approved' ? 'View approved enrollment' : 'View submitted form', 'report.php#form-' . $term['formID']];
+        return [$term['status'] === 'Approved' ? 'View Approved Enrollment' : 'View Submitted Form', 'report.php#form-' . $term['formID']];
     }
     $url = 'enroll.php?sem=' . rawurlencode($semester);
-    return $term['eligible'] ? ['Choose subjects', $url] : ['View enrollment calendar', $url . '&calendar=1#calendar'];
+    return $term['eligible'] ? ['Choose Subjects', $url] : ['View Enrollment Calendar', $url . '&calendar=1#calendar'];
 }

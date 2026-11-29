@@ -34,9 +34,9 @@ try {
         <a class="brand" href="./"><img class="mark" src="assets/img/crest-white.png" width="48" height="48" alt=""><span>Rizing University</span></a>
         <nav aria-label="Main navigation">
             <a href="#programs">Academics</a>
-            <a href="#university">The university</a>
-            <a href="#enrollment">Enrollment guide</a>
-            <a class="portal-link" href="portal.php">Portal sign in</a>
+            <a href="#university">The University</a>
+            <a href="#enrollment">Enrollment Guide</a>
+            <a class="portal-link" href="portal.php">Portal Sign In</a>
         </nav>
     </div>
 </header>
@@ -49,8 +49,8 @@ try {
             <div class="hero-enrollment">
                 <p>Explore the programs at Rizing, plan your semester, and follow your enrollment through approval.</p>
                 <div class="actions">
-                    <a class="button arrow" href="portal.php">Sign in to enroll</a>
-                    <a class="hero-link" href="register.php">Create student account</a>
+                    <a class="button arrow" href="portal.php">Sign In to Enroll</a>
+                    <a class="hero-link" href="register.php">Create Student Account</a>
                 </div>
             </div>
         </div>
@@ -69,7 +69,7 @@ try {
     <section class="guide" id="enrollment" aria-labelledby="guide-heading">
         <div class="wrap">
         <div class="guide-title">
-            <h2 id="guide-heading">Enrollment guide</h2>
+            <h2 id="guide-heading">Enrollment Guide</h2>
             <p>Academic year <strong><?php echo h(SCHOOL_YEAR); ?></strong></p>
         </div>
         <?php if ($windows) { ?>
@@ -87,8 +87,8 @@ try {
         </div>
         <?php } ?>
         <ol class="steps">
-            <li><h3>Get your account</h3><p><a href="register.php">Create a student account</a> to receive your ID, then sign in with your birthdate.</p></li>
-            <li><h3>Choose your subjects</h3><p><a href="portal.php">Sign in to the portal</a> to select your semester and the subjects offered for your program.</p></li>
+            <li><h3>Get your account</h3><p><a href="register.php">Create a Student Account</a> to receive your ID, then sign in with your birthdate.</p></li>
+            <li><h3>Choose your subjects</h3><p><a href="portal.php">Sign In to the Portal</a> to select your semester and the subjects offered for your program.</p></li>
             <li><h3>Review and submit</h3><p>Check your units and fees, then submit your form. Track approval in My Enrollment Report.</p></li>
         </ol>
         </div>
@@ -105,5 +105,5 @@ try {
         </div>
     </section>
 </main>
-<footer><div class="wrap"><span>Rizing University</span><span><?= h($school['address']) ?></span><a href="privacy.php">Privacy notice</a><a href="portal.php">Student &amp; staff portal</a></div></footer>
+<footer><div class="wrap"><span>Rizing University</span><span><?= h($school['address']) ?></span><a href="privacy.php">Privacy Notice</a><a href="portal.php">Student &amp; Staff Portal</a></div></footer>
 </body></html>

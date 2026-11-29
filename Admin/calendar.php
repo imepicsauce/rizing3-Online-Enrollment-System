@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect_to('calendar.php');
 }
 $windows = term_windows($conn);
-$pageTitle = 'Enrollment schedule';
+$pageTitle = 'Enrollment Schedule';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <p>Publish dates for <?= h(SCHOOL_YEAR) ?>. Students can submit during registration and adjustment, through the closing date in Manila time.</p>
@@ -33,5 +33,5 @@ require __DIR__ . '/../includes/workspace_top.php';
 <input type="hidden" name="semester" value="<?= h($sem) ?>">
 <?php foreach (['starts'=>'Registration opens','adjustment'=>'Adjustment begins','ends'=>'Closes'] as $key=>$label) { ?>
 <label><?= $label ?><input type="date" required name="<?= $key ?>" value="<?= h($w[$key] ?? '') ?>"></label>
-<?php } ?><button>Publish schedule</button></form>
+<?php } ?><button>Publish Schedule</button></form>
 <?php } require __DIR__ . '/../includes/workspace_bottom.php'; ?>

@@ -5,12 +5,12 @@ require_once(__DIR__ . '/../config/db.php');
 $pageTitle = 'Subject directory';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
-<div class="actions"><a class="btn" href="addnewsubj.php">Add subject</a></div>
+<div class="actions"><a class="btn" href="addnewsubj.php">Add Subject</a></div>
 <div class="scroll directory">
 <table id="datatables" class="display">
              <thead><tr>
-				<th>Subject Code</th>
-             	<th>Subject Name</th>
+				<th>Subject code</th>
+                <th>Subject name</th>
                 <th>Semester</th><th># of Units</th>
 				<th>Action</th>
               </tr></thead>    
@@ -23,13 +23,13 @@ require __DIR__ . '/../includes/workspace_top.php';
 					<td><?php echo h($r['subjecttitle']); ?></td>
 					<td><?= h($r['semester'] ?: 'Both semesters') ?></td><td><?php echo h($r['numofunits']); ?></td>
 					<td>
-						<a href="editsubject.php?id=<?php echo (int)$r['ID']; ?>">EDIT</a> |
+						<a href="editsubject.php?id=<?php echo (int)$r['ID']; ?>">Edit</a> |
 						<details class="confirm-action"><summary>Delete</summary>
 <p>Delete subject <?= h($r['subjectcode']) ?>?</p>
 <form method="post" action="deletecurrsubj.php" style="display:inline">
 							<input type="hidden" name="accid" value="<?php echo (int)$r['ID']; ?>">
 							<?php echo csrf_field(); ?>
-							<button type="submit" class="link-button">Delete subject</button>
+							<button type="submit" class="link-button">Delete Subject</button>
 						</form>
 </details>
 					</td>
