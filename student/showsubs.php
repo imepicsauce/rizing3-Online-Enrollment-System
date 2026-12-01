@@ -104,7 +104,7 @@ if (isset($_POST['reg'])) {
 
 function money($n) { return number_format($n, 2); }
 
-$pageTitle = 'Review enrollment';
+$pageTitle = 'Review Enrollment';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <p><strong>Unofficial enrollment form</strong> · <?= h($sem) ?> · <?= h($schoolYear) ?></p>
@@ -123,8 +123,8 @@ require __DIR__ . '/../includes/workspace_top.php';
 <form method="post" class="fee-actions no-print" action="showsubs.php">
 <?= csrf_field() ?><input type="hidden" name="sem" value="<?= h($sem) ?>">
 <?php foreach ($codes as $c) { ?><input type="hidden" name="subject[]" value="<?= h($c) ?>"><?php } ?>
-<input type="submit" name="reg" value="Submit enrollment form">
-<button class="secondary" formaction="enroll.php">Edit selection</button>
+<input type="submit" name="reg" value="Submit Enrollment Form">
+<button class="secondary" formaction="enroll.php">Edit Selection</button>
 <button type="button" class="secondary" onclick="window.print()">Print</button>
 </form></div></section>
 <?php require __DIR__ . '/../includes/workspace_bottom.php'; ?>

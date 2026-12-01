@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Create your student account';
+$pageTitle = 'Create Your Student Account';
 $pageIntro = 'Only accepted applicants can create an account. Use the student ID shown on your <a href="status.php">application status</a> page, your reference number and your birthdate.';
 require __DIR__ . '/includes/public_form_top.php';
 ?>
@@ -44,7 +44,7 @@ require __DIR__ . '/includes/public_form_top.php';
 <input id="password" name="password" type="password" minlength="10" required autocomplete="new-password">
 <label for="password2">Confirm password</label>
 <input id="password2" name="password2" type="password" minlength="10" required autocomplete="new-password">
-<div class="actions"><button name="create">Create student account</button></div>
+<div class="actions"><button name="create">Create Student Account</button></div>
 </form>
-<p class="account-help">Haven’t applied yet? <a href="apply.php">Apply for enrollment</a> first.</p>
+<p class="account-help">Haven’t applied yet? <a href="apply.php">Apply for Enrollment</a> first.</p>
 </main></body></html>

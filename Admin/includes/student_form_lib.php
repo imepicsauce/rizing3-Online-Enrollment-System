@@ -28,7 +28,7 @@ function student_validate($v) {
     if (preg_match('/.{101}/us', student_fullname($v))) { return 'Use 100 characters or fewer for your full name, including spaces.'; }
     if (preg_match('/.{501}/us', $v['address'])) { return 'Use 500 characters or fewer for your address.'; }
     if (preg_match('/.{101}/us', $v['email'])) { return 'Use 100 characters or fewer for your email address.'; }
-    if ($v['yrlvlsec'] === '') { return 'Section/Year Level is required.'; }
+    if ($v['yrlvlsec'] === '') { return 'Section and year level are required.'; }
 	if ($v['address'] === '') { return 'Address is required.'; }
 	if (!in_array($v['gender'], ['male', 'female'], true)) { return 'Please choose a gender.'; }
 	if (!in_array($v['cstatus'], ['single', 'married', 'widow'], true)) { return 'Please choose a civil status.'; }

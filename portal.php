@@ -71,7 +71,7 @@ if (isset($_POST['submit'])) {
         }
         if ($row['user_type'] == 'admin') {
 			$_SESSION['type'] = 'admin';
-			notify_user('Successfully log in as Administrator', true);
+			notify_user('Successfully signed in as an administrator', true);
 			redirect_to('Admin/adminindex.php');
 		} else {
 			$_SESSION['type'] = 'student';
@@ -79,7 +79,7 @@ if (isset($_POST['submit'])) {
                 notify_user('Choose a private password to replace your birthdate.');
                 redirect_to('student/changepass.php');
             }
-            notify_user('Successfully log in as Student', true);
+            notify_user('Successfully signed in as a student', true);
 			redirect_to('student/studentindex.php');
 		}
 		exit;
@@ -90,26 +90,26 @@ if (isset($_POST['submit'])) {
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal sign in · Rizing University</title>
+<title>Portal Sign In · Rizing University</title>
 <link rel="icon" type="image/png" href="assets/img/crest-orange.png">
 <link rel="stylesheet" href="assets/css/public.css">
 <link rel="stylesheet" href="assets/css/feedback.css">
 <link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body class="portal">
-<header class="mast"><div class="wrap"><a class="brand" href="./"><img class="mark" src="assets/img/crest-orange.png" width="48" height="48" alt="">Rizing University</a><a href="./">University home</a></div></header>
+<header class="mast"><div class="wrap"><a class="brand" href="./"><img class="mark" src="assets/img/crest-orange.png" width="48" height="48" alt="">Rizing University</a><a href="./">University Home</a></div></header>
 <main class="login-spread">
 <section class="signin" aria-labelledby="login-title">
-<h1 id="login-title">Portal sign in</h1>
+<h1 id="login-title">Portal Sign In</h1>
 <p>Students sign in with their student ID and password. Staff use their assigned username.</p>
 <?php render_notices(); ?>
 <form method="post" action="portal.php">
 <label for="username">Student ID or staff username</label><input id="username" name="username" value="<?= h($username ?? '') ?>" autocapitalize="none" spellcheck="false" autocomplete="username" required>
 <label for="password">Password</label><div class="password-input"><input id="password" name="password" type="password" autocomplete="current-password" required>
-<button type="button" id="visibility" aria-controls="password" hidden>Show password</button></div>
-<input class="button" type="submit" name="submit" value="Sign in">
+<button type="button" id="visibility" aria-controls="password" hidden>Show Password</button></div>
+<input class="button" type="submit" name="submit" value="Sign In">
 </form>
-<div class="account-help">New to Rizing? <a href="apply.php">Apply for enrollment</a>. Accepted applicant? <a href="register.php">Create your student account</a>.</div>
+<div class="account-help">New to Rizing? <a href="apply.php">Apply for Enrollment</a> · Accepted applicant? <a href="register.php">Create Your Student Account</a> · <a href="privacy.php">Privacy Notice</a></div>
 </section>
 <aside class="login-photo" aria-label="Rizing University library illustration">
 <img src="assets/img/library.webp" alt="">
@@ -123,7 +123,7 @@ toggle.hidden = false;
 toggle.addEventListener('click', () => {
     const reveal = password.type === 'password';
     password.type = reveal ? 'text' : 'password';
-    toggle.textContent = reveal ? 'Hide password' : 'Show password';
+    toggle.textContent = reveal ? 'Hide Password' : 'Show Password';
 });
 </script>
 </body></html>

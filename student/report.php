@@ -47,14 +47,14 @@ if ($student) {
 $pageTitle = 'My enrollment report';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
-<div class="actions no-print"><button class="secondary" onclick="window.print()">Print report</button></div><?php if (!$student) { ?>
+<div class="actions no-print"><button class="secondary" onclick="window.print()">Print Report</button></div><?php if (!$student) { ?>
 		<p>No student record is linked to this account yet.</p>
 	<?php } else { ?>
 	<div>
 		<b>Student:</b> <?php echo h(trim($student['fname'] . ' ' . $student['minitial'] . ' ' . $student['lname'])); ?>
-		 ·  <b>Student No.:</b> <?php echo h($student['studnum']); ?>
+		 ·  <b>Student no.:</b> <?php echo h($student['studnum']); ?>
 		 ·  <b>Course:</b> <?php echo h(strtoupper($student['course'])); ?>
-		 ·  <b>Year Level:</b> <?php echo h($student['yearlvl']); ?>
+		 ·  <b>Year level:</b> <?php echo h($student['yearlvl']); ?>
 	</div>
 
 	<div>
@@ -91,7 +91,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <form method="post" action="report.php">
 						<?php echo csrf_field(); ?>
 						<input type="hidden" name="cancel_form" value="<?php echo (int)$f['ID']; ?>">
-						<button type="submit">Cancel enrollment</button>
+						<button type="submit">Cancel Enrollment</button>
 					</form>
 </details>
 					<?php } else { echo '&mdash;'; } ?>

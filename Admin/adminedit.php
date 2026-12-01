@@ -50,6 +50,6 @@ require __DIR__ . '/../includes/workspace_top.php';
 <label for="password">New password</label>
 <input type='password' id="password" maxlength="50" name="password" autocomplete="new-password" aria-describedby="password-help">
 <p id="password-help">Leave this blank to keep your current password.</p>
-<div class="actions"><input type="submit" name="register" value="Save changes"><a href="userreg.php">Cancel</a></div>
+<div class="actions"><input type="submit" name="register" value="Save Changes"><a href="userreg.php">Cancel</a></div>
 </form>
 <?php require __DIR__ . '/../includes/workspace_bottom.php'; ?>

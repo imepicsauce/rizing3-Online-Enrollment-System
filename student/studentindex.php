@@ -34,5 +34,5 @@ require __DIR__ . '/../includes/workspace_top.php';
 <a href="<?= h($link) ?>"><?= h($linkText) ?></a></div>
 <?php } ?>
 <details class="enrollment-guide"><summary>How to Enroll</summary>
-<p>Check your <a href="curriculum.php">curriculum</a>, choose subjects during an open semester, then review the fees and submit your form to the registrar.</p></details>
+<p>Check your <a href="curriculum.php">Curriculum</a>, choose subjects during an open semester, then review the fees and submit your form to the registrar.</p></details>
 <?php } require __DIR__ . '/../includes/workspace_bottom.php'; ?>

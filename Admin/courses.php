@@ -100,14 +100,14 @@ require __DIR__ . '/../includes/workspace_top.php';
 					<td align="center"><?php echo (int)$c['students']; ?></td>
 					<td align="center"><?php echo (int)$c['subjects']; ?></td>
 					<td align="center">
-						<a href="courses.php?edit=<?php echo (int)$c['course_ID']; ?>#course-form">EDIT</a> |
+						<a href="courses.php?edit=<?php echo (int)$c['course_ID']; ?>#course-form">Edit</a> |
 						<details class="confirm-action"><summary>Delete</summary>
 <p>Delete course <?= h(strtoupper($c['course_code'])) ?>?</p>
 <form method="post" action="courses.php" style="display:inline">
 							<?php echo csrf_field(); ?>
 							<input type="hidden" name="action" value="delete">
 							<input type="hidden" name="course_id" value="<?php echo (int)$c['course_ID']; ?>">
-							<button type="submit" class="link-button">Delete course</button>
+							<button type="submit" class="link-button">Delete Course</button>
 						</form>
 </details>
 					</td>
@@ -136,7 +136,7 @@ require __DIR__ . '/../includes/workspace_top.php';
             </label>
         </div>
 		</fieldset>
-		<div class="actions"><input type="submit" value="<?php echo $edit ? 'Save changes' : 'Add course'; ?>">
+		<div class="actions"><input type="submit" value="<?php echo $edit ? 'Save Changes' : 'Add Course'; ?>">
 		<?php if ($edit) { ?>&nbsp;&nbsp;<a href="courses.php">Cancel</a><?php } ?></div>
 	</form>
 

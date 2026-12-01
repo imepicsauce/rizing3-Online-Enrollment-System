@@ -6,9 +6,9 @@ sql("DELETE FROM login_attempts")
 applicant = client()
 status, html, _ = applicant("apply.php")
 clean_page("application form loads", status, html)
-check("application form has no year level field for applicants", 'name="yrlvlsec"' not in html and "Submit application" in html)
+check("application form has no year level field for applicants", 'name="yrlvlsec"' not in html and "Submit Application" in html)
 check("landing page leads with applying, not signing in",
-      'href="apply.php">Apply for enrollment' in client()("index.php")[1] and "Sign in to enroll" not in client()("index.php")[1])
+      'href="apply.php">Apply for Enrollment' in client()("index.php")[1] and "Sign in to enroll" not in client()("index.php")[1])
 
 form = {"course": "bsit", "fname": "Ana", "minitial": "B", "lname": "Cruz", "gender": "female", "bdate": "2007-03-09",
         "address": "Roxas City", "cnumber": "09123456789", "email": "ana@example.com", "cstatus": "single", "bplace": "Roxas",

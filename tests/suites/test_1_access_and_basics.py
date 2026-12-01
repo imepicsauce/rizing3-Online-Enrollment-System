@@ -32,7 +32,7 @@ check("...and nothing was deleted", sql("select count(*) from usertbl") == befor
 print("\n=== B. STUDENT (dennis) ===")
 st = client(auto_token=True)
 s, h, loc = login(st, "dennis", "123456")
-check("student login goes to student home", loc == "student/studentindex.php" and "Successfully log in as Student" in h)
+check("student login goes to student home", loc == "student/studentindex.php" and "Successfully signed in as a student" in h)
 for pth in STUDENT_PAGES:
     s, h, _ = st(pth); clean_page("student page %s" % pth, s, h)
 s, h, _ = st("student/studentprofile.php")
@@ -76,7 +76,7 @@ check("after logout the student pages are locked again", s == 302)
 print("\n=== C. ADMIN ===")
 ad = client(auto_token=True)
 s, h, loc = login(ad, "admins", "admins")
-check("admin login goes to admin home", loc == "Admin/adminindex.php" and "Administrator" in h)
+check("admin login goes to admin home", loc == "Admin/adminindex.php" and "signed in as an administrator" in h)
 for pth in ADMIN_PAGES:
     s, h, _ = ad(pth); clean_page("admin page %s" % pth, s, h)
 s, h, _ = ad("Admin/addnewuser.php")
@@ -85,14 +85,14 @@ check("admin pages do not show the student Curriculum page", ad("student/curricu
 
 s, h, _ = ad("Admin/userreg.php")
 hdr = re.findall(r"<th[^>]*>(.*?)</th>", h); cells = re.search(r"<tbody>\s*<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>", h, re.S)
-ok = bool(cells) and hdr[2] == "Year Level" and cells.group(3).strip() == "II-2" and cells.group(4).strip() == "bsit"
-check("user list: Year Level and Course columns are in the right order", ok, "%s | %s" % (hdr, cells.groups() if cells else None))
+ok = bool(cells) and hdr[2] == "Year level" and cells.group(3).strip() == "II-2" and cells.group(4).strip() == "bsit"
+check("user list: Year level and Course columns are in the right order", ok, "%s | %s" % (hdr, cells.groups() if cells else None))
 check("user list: no stray ';' and no nested forms", ">;" not in h.split("<tbody>")[1] and h.count("<form") == h.count("</form>"))
 
 print("-- add subject --")
 sub = {"course": "bsit", "stitle": "Test Subject", "scode": "TS101", "cdescription": "d", "numunits": "3", "sroom": "R1", "stime": "8-9", "sday": "MWF", "sinstructor": "Mr X", "register": "x"}
 s, h, _ = ad("Admin/addnewsubj.php"); check("add-subject course list comes from the database (bsit + bscs)", "value='bsit'" in h and "value='bscs'" in h)
-s, h, _ = ad("Admin/addnewsubj.php", sub); check("add subject succeeds (was a fatal error)", "Successfully Created new Subject" in h and not php_problems(h), str(php_problems(h)[:1]))
+s, h, _ = ad("Admin/addnewsubj.php", sub); check("add subject succeeds (was a fatal error)", "Successfully created a new subject" in h and not php_problems(h), str(php_problems(h)[:1]))
 check("...and the row is saved correctly", sql("select concat(subjecttitle,'|',numofunits,'|',course_con,'|',islab) from subjecttbl where subjectcode='TS101'") == "Test Subject|3|bsit|0")
 s, h, _ = ad("Admin/addnewsubj.php", sub); check("duplicate subject code -> friendly alert, no fatal error", any("already exists" in x for x in alerts(h)) and not php_problems(h), str(alerts(h)))
 bad = dict(sub, scode="TS102", numunits="99"); s, h, _ = ad("Admin/addnewsubj.php", bad); check("units out of range -> rejected", any("1 to 6" in x for x in alerts(h)))
@@ -110,7 +110,7 @@ check("POST without token does nothing", sql("select count(*) from subjecttbl wh
 ad("Admin/deletecurrsubj.php", {"accid": sid, "token": "0" * 64})
 check("POST with a wrong token does nothing", sql("select count(*) from subjecttbl where subjectcode='TS101'") == "1")
 s, h, _ = ad("Admin/deletecurrsubj.php", {"accid": sid, "token": tok})
-check("POST with the right token deletes it (was a fatal error)", sql("select count(*) from subjecttbl where subjectcode='TS101'") == "0" and "Successfully Removed" in h and not php_problems(h))
+check("POST with the right token deletes it (was a fatal error)", sql("select count(*) from subjecttbl where subjectcode='TS101'") == "0" and "Successfully removed" in h and not php_problems(h))
 
 print("-- add user --")
 u = {"username": "tester1", "password": "pw1234", "snum": "2026-001", "course": "bsit", "yrlvlsec": "I-1", "fname": "Test", "minitial": "T", "lname": "Student",
@@ -142,7 +142,7 @@ sid = sql(f"select ID from studenttbl where studnum='{student_id}'"); tok = toke
 ad("Admin/deletecurruser.php?accid=" + sid); check("GET delete does nothing", sql(f"select count(*) from studenttbl where studnum='{student_id}'") == "1")
 ad("Admin/deletecurruser.php", {"accid": sid}); check("POST without token does nothing", sql(f"select count(*) from studenttbl where studnum='{student_id}'") == "1")
 s, h, _ = ad("Admin/deletecurruser.php", {"accid": sid, "token": tok})
-check("POST with the right token deletes the account (was a fatal error)", sql(f"select count(*) from usertbl where username='{student_id}'") == "0" and "Successfully Removed" in h and not php_problems(h))
+check("POST with the right token deletes the account (was a fatal error)", sql(f"select count(*) from usertbl where username='{student_id}'") == "0" and "Successfully removed" in h and not php_problems(h))
 check("...its profile and enrollment forms are removed with it", sql(f"select count(*) from studenttbl where studnum='{student_id}'") == "0" and sql(f"select count(*) from student_subject where studentID='{student_id}'") == "0")
 s, h, _ = ad("Admin/deletecurruser.php", {"accid": "999999", "token": tok}); check("deleting a non-existent account is handled", "no longer exists" in h and not php_problems(h))
 admin_id = sql("select ID from usertbl where username='admins'")
@@ -150,7 +150,7 @@ ad("Admin/deletecurruser.php", {"accid": admin_id, "token": tok}); check("an adm
 
 print("-- edit admin account --")
 sql("insert into usertbl (username,password,fullname,user_type) values ('admin2','pw','Second Admin','admin')")
-s, h, _ = ad("Admin/adminedit.php"); check("admin edit shows 'Save changes' and no Clear button", "Save changes" in h and "name='clear'" not in h)
+s, h, _ = ad("Admin/adminedit.php"); check("admin edit shows 'Save Changes' and no Clear button", "Save Changes" in h and "name='clear'" not in h)
 s, h, _ = ad("Admin/adminedit.php", {"username": "admins", "password": "admins2", "register": "x"})
 check("edit changes ONLY the logged-in admin (was: every admin)", can_login("admins", "admins2") and sql("select password from usertbl where username='admin2'") == "pw")
 s, h, _ = ad("Admin/adminedit.php", {"username": "admin2", "password": "x", "register": "x"})

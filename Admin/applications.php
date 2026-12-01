@@ -51,7 +51,7 @@ $labels = ['fname' => 'First name', 'minitial' => 'Middle initial', 'lname' => '
     'yrgradelem' => 'Year graduated (elementary)', 'hschool' => 'High school', 'yrgradhs' => 'Year graduated (high school)',
     'lastschool' => 'Last school attended', 'yrlast' => 'Year attended', 'address2' => 'Last school address'];
 
-$pageTitle = 'Enrollment applications';
+$pageTitle = 'Enrollment Applications';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <p>Applicants can’t create a student account until you accept them. Accepting issues a student ID. The applicant then sees it on the Application status page and creates their account.</p>
@@ -60,7 +60,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php foreach (APPLICATION_STATUSES + ['all' => 'All applications'] as $key => $label) { ?><option value="<?= $key ?>"<?= $key === $status ? ' selected' : '' ?>><?= h($label) ?><?= isset($counts[$key]) ? ' (' . (int)$counts[$key] . ')' : '' ?></option><?php } ?>
 </select></label>
 <label>Name, reference or student ID<input type="search" name="q" value="<?= h($search) ?>"></label>
-<button>Apply filters</button><a href="applications.php">Reset</a></form>
+<button>Apply Filters</button><a href="applications.php">Reset</a></form>
 
 <p><?= count($applications) ?> <?= count($applications) === 1 ? 'application' : 'applications' ?></p>
 <?php if (!$applications) { ?><p><?= $status === 'pending' ? 'No applications are waiting for review.' : 'No applications match these filters.' ?></p><?php } ?>
@@ -72,7 +72,7 @@ require __DIR__ . '/../includes/workspace_top.php';
         <p><?= h($a['course_title'] ?: strtoupper($a['course'])) ?> · <?= h($a['reference']) ?> · Applied <?= h((new DateTimeImmutable($a['submitted_at']))->format('M j, Y')) ?></p></div>
         <span class="status<?= $a['status'] === 'accepted' ? ' approved' : '' ?>"><?= h(APPLICATION_STATUSES[$a['status']] ?? $a['status']) ?><?= $a['studnum'] ? ' · ' . h($a['studnum']) : '' ?></span>
     </header>
-    <details><summary>Applicant details</summary>
+    <details><summary>Applicant Details</summary>
     <dl><?php foreach ($labels as $key => $label) { if (($details[$key] ?? '') === '') { continue; } ?><div><dt><?= h($label) ?></dt><dd><?= h($details[$key]) ?></dd></div><?php } ?></dl>
     </details>
     <?php if ($a['status'] === 'declined' && $a['decision_note'] !== '') { ?><p>Note to applicant: <?= h($a['decision_note']) ?></p><?php } ?>
@@ -80,12 +80,12 @@ require __DIR__ . '/../includes/workspace_top.php';
     <div class="application-actions">
         <form method="post" action="<?= h($listUrl) ?>"><?= csrf_field() ?><input type="hidden" name="application" value="<?= (int)$a['ID'] ?>">
             <label>Year level and section <input name="yearlevel" value="I-1" required maxlength="50"></label>
-            <button name="accept">Accept and issue student ID</button>
+            <button name="accept">Accept and Issue Student ID</button>
         </form>
-        <details class="confirm-action"><summary>Don’t accept</summary>
+        <details class="confirm-action"><summary>Don’t Accept</summary>
         <form method="post" action="<?= h($listUrl) ?>"><?= csrf_field() ?><input type="hidden" name="application" value="<?= (int)$a['ID'] ?>">
             <label>Note to the applicant (optional) <input name="note" maxlength="255"></label>
-            <button name="decline" class="secondary">Mark as not accepted</button>
+            <button name="decline" class="secondary">Mark as Not Accepted</button>
         </form></details>
     </div>
     <?php } ?>

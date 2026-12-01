@@ -6,26 +6,26 @@ LOGIN = login
 section("password hashing")
 check("seed admin password is plaintext before first login", sql("select password from usertbl where username='admins'")=="admins")
 a=client(); s,h,_=LOGIN(a,"admins","admins")
-check("legacy plaintext login still works", "Administrator" in h, h[:200])
+check("legacy plaintext login still works", "signed in as an administrator" in h, h[:200])
 pw=sql("select password from usertbl where username='admins'")
 check("...and is re-saved as a bcrypt hash", pw.startswith("$2y$"), pw)
-a2=client(); s,h,_=LOGIN(a2,"admins","admins"); check("hashed admin can log in again", "Administrator" in h)
+a2=client(); s,h,_=LOGIN(a2,"admins","admins"); check("hashed admin can log in again", "signed in as an administrator" in h)
 s,h,_=LOGIN(client(),"admins",pw); check("the hash itself is NOT accepted as a password", "doesn't exist" in "".join(al(h)))
 s,h,_=LOGIN(client(),"admins","wrong"); check("wrong password rejected", "doesn't exist" in "".join(al(h)))
 
 # ---- admin edit
 section("admin edit")
 s,h,_=a("Admin/adminedit.php"); check("password field is not pre-filled with the stored hash", pw not in h and "admins</" not in h and 'type=\'password\'' in h)
-s,h,_=a("Admin/adminedit.php",{"username":"admins","password":"","register":"Save changes"})
+s,h,_=a("Admin/adminedit.php",{"username":"admins","password":"","register":"Save Changes"})
 check("blank password keeps current password", sql("select password from usertbl where username='admins'")==pw and "Successfully updated" in "".join(al(h)), al(h))
-s,h,_=a("Admin/adminedit.php",{"username":"admins","password":"newadmin1","register":"Save changes"})
+s,h,_=a("Admin/adminedit.php",{"username":"admins","password":"newadmin1","register":"Save Changes"})
 check("new password saved as hash", sql("select password from usertbl where username='admins'").startswith("$2y$") and sql("select password from usertbl where username='admins'")!=pw)
-s,h,_=LOGIN(client(),"admins","newadmin1"); check("...and works for login", "Administrator" in h)
+s,h,_=LOGIN(client(),"admins","newadmin1"); check("...and works for login", "signed in as an administrator" in h)
 a=client(); LOGIN(a,"admins","newadmin1")
 
 # ---- add user hashed
 section("add student")
-nu={"username":"tester2","password":"pw2222","snum":"2026-002","course":"bsit","yrlvlsec":"I-1","fname":"T","minitial":"T","lname":"Two","gender":"male","bdate":"2004-05-06","address":"x","cnumber":"09123456789","email":"t@e.com","fathername":"F","mothername":"M","guardianname":"G","bplace":"x","cstatus":"single","elemschool":"E","yrgradelem":"2016","hschool":"H","yrgradhs":"2020","lastschool":"L","yrlast":"2022","address2":"x","register":"Add new user"}
+nu={"username":"tester2","password":"pw2222","snum":"2026-002","course":"bsit","yrlvlsec":"I-1","fname":"T","minitial":"T","lname":"Two","gender":"male","bdate":"2004-05-06","address":"x","cnumber":"09123456789","email":"t@e.com","fathername":"F","mothername":"M","guardianname":"G","bplace":"x","cstatus":"single","elemschool":"E","yrgradelem":"2016","hschool":"H","yrgradhs":"2020","lastschool":"L","yrlast":"2022","address2":"x","register":"Add New User"}
 nu["token"] = token(a("Admin/addnewuser.php")[1])
 s,h,_ = a("Admin/addnewuser.php",nu)
 student_id = re.search(r"Student ID: ([0-9]{2}-[0-9]{4})\.", al(h)).group(1)

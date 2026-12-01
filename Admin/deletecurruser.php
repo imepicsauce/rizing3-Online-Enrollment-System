@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accid'])) {
 		                        WHERE s.ID = ? AND u.user_type = 'student'");
 		$stmt->bind_param("i", $studentRowID);
 		$stmt->execute();
-		notify_user($stmt->affected_rows > 0 ? 'Successfully Removed the selected account' : 'That account no longer exists', $stmt->affected_rows > 0);
+		notify_user($stmt->affected_rows > 0 ? 'Successfully removed the selected account' : 'That account no longer exists', $stmt->affected_rows > 0);
 	}
 }
 redirect_to('userreg.php');

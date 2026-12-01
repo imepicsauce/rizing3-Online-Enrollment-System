@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/enrollment_calendar.php';
 require_once __DIR__ . '/config/connection.php';
+$school = require __DIR__ . '/config/school.php';
 $programs = null;
 $windows = [];
 try {
@@ -33,9 +34,9 @@ try {
         <a class="brand" href="./"><img class="mark" src="assets/img/crest-white.png" width="48" height="48" alt=""><span>Rizing University</span></a>
         <nav aria-label="Main navigation">
             <a href="#programs">Academics</a>
-            <a href="#university">The university</a>
-            <a href="#enrollment">Enrollment guide</a>
-            <a class="portal-link" href="portal.php">Portal sign in</a>
+            <a href="#university">The University</a>
+            <a href="#enrollment">Enrollment Guide</a>
+            <a class="portal-link" href="portal.php">Portal Sign In</a>
         </nav>
     </div>
 </header>
@@ -48,8 +49,8 @@ try {
             <div class="hero-enrollment">
                 <p>Apply to Rizing, get your student ID once the registrar accepts you, then create your account and choose your subjects.</p>
                 <div class="actions">
-                    <a class="button arrow" href="apply.php">Apply for enrollment</a>
-                    <a class="hero-link" href="status.php">Check application status</a>
+                    <a class="button arrow" href="apply.php">Apply for Enrollment</a>
+                    <a class="hero-link" href="status.php">Check Application Status</a>
                 </div>
             </div>
         </div>
@@ -68,7 +69,7 @@ try {
     <section class="guide" id="enrollment" aria-labelledby="guide-heading">
         <div class="wrap">
         <div class="guide-title">
-            <h2 id="guide-heading">Enrollment guide</h2>
+            <h2 id="guide-heading">Enrollment Guide</h2>
             <p>Academic year <strong><?php echo h(SCHOOL_YEAR); ?></strong></p>
         </div>
         <?php if ($windows) { ?>
@@ -86,10 +87,10 @@ try {
         </div>
         <?php } ?>
         <ol class="steps">
-            <li><h3>Apply for enrollment</h3><p><a href="apply.php">Submit your application</a> with your personal and school details. Keep the reference number you receive.</p></li>
-            <li><h3>Wait for acceptance</h3><p>The registrar reviews your application. <a href="status.php">Check your status</a> to see your student ID once you are accepted.</p></li>
-            <li><h3>Create your account</h3><p>Use your student ID, reference number and birthdate to <a href="register.php">create your student account</a>.</p></li>
-            <li><h3>Choose your subjects</h3><p><a href="portal.php">Sign in to the portal</a>, pick your subjects, review the fees and submit your form for approval.</p></li>
+            <li><h3>Apply for enrollment</h3><p><a href="apply.php">Submit Your Application</a> with your personal and school details. Keep the reference number you receive.</p></li>
+            <li><h3>Wait for acceptance</h3><p>The registrar reviews your application. <a href="status.php">Check Your Status</a> to see your student ID once you are accepted.</p></li>
+            <li><h3>Create your account</h3><p>Use your student ID, reference number and birthdate to <a href="register.php">Create Your Student Account</a>.</p></li>
+            <li><h3>Choose your subjects</h3><p><a href="portal.php">Sign In to the Portal</a>, pick your subjects, review the fees and submit your form for approval.</p></li>
         </ol>
         </div>
     </section>
@@ -98,11 +99,12 @@ try {
             <img src="assets/img/library.webp" alt="" width="900" height="600" loading="lazy">
             <div>
                 <h2 id="about-heading">About Rizing</h2>
-                <h3>Our vision</h3><p>Vision statement forthcoming.</p>
-                <h3>Our mission</h3><p>Mission statement forthcoming.</p>
+                <p><?= h($school['description']) ?></p>
+                <h3>Our vision</h3><p><?= h($school['vision']) ?></p>
+                <h3>Our mission</h3><p><?= h($school['mission']) ?></p>
             </div>
         </div>
     </section>
 </main>
-<footer><div class="wrap"><span>Rizing University</span><a href="portal.php">Student &amp; staff portal</a></div></footer>
+<footer><div class="wrap"><span>Rizing University</span><span><?= h($school['address']) ?></span><a href="privacy.php">Privacy Notice</a><a href="portal.php">Student &amp; Staff Portal</a></div></footer>
 </body></html>

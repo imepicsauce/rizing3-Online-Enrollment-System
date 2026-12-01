@@ -30,14 +30,14 @@ foreach (SEMESTERS as $term) {
 }
 $attention = array_unique($attention);
 
-$pageTitle = 'Teaching overview';
+$pageTitle = 'Teaching Overview';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <section class="feature enrollment-focus">
     <div><h2><?= h($semester) ?></h2><span class="term-state"><?= h($phase === 'Awaiting schedule' ? 'Enrollment dates not published' : 'Enrollment: ' . $phase) ?></span></div>
     <p><?= h(student_term_timing(['window' => $window, 'phase' => $phase])) ?></p>
     <?php if ($window) { ?><p>Adjustment period starts <?= h((new DateTimeImmutable($window['adjustment']))->format('F j, Y')) ?>. Class lists update as students submit forms and the registrar approves them.</p><?php } ?>
-    <a class="btn" href="schedule.php?sem=<?= h(rawurlencode($semester)) ?>">View weekly schedule</a>
+    <a class="btn" href="schedule.php?sem=<?= h(rawurlencode($semester)) ?>">View Weekly Schedule</a>
 </section>
 
 <dl class="stats" aria-label="<?= h($semester) ?> teaching load">
@@ -63,6 +63,6 @@ require __DIR__ . '/../includes/workspace_top.php';
 <tr><td><?= h($s['subjectcode'] . ' · ' . $s['subjecttitle']) ?></td><td><?= h(strtoupper($s['course_con'])) ?></td>
 <td><?= h($s['semester'] ?: 'Both semesters') ?></td><td><?= (int)$s['numofunits'] ?></td><td><?= h(subject_meeting_label($s)) ?></td>
 <td class="nowrap"><?= (int)$s['approved_count'] ?> approved<?= $s['pending_count'] ? ' · ' . (int)$s['pending_count'] . ' pending' : '' ?></td>
-<td class="nowrap"><a href="classlist.php?subject=<?= (int)$s['ID'] ?>">Class list<span class="visually-hidden"> for <?= h($s['subjectcode']) ?></span></a></td></tr>
+<td class="nowrap"><a href="classlist.php?subject=<?= (int)$s['ID'] ?>">Class List<span class="visually-hidden"> for <?= h($s['subjectcode']) ?></span></a></td></tr>
 <?php } ?></tbody></table></div>
 <?php require __DIR__ . '/../includes/workspace_bottom.php'; ?>

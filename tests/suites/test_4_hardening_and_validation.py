@@ -16,10 +16,10 @@ v=client()
 for i in range(5): s,h,_=LOGIN(v,"admins","bad%d"%i); assert "doesn't exist" in al(h)
 check("5 wrong tries are recorded", sql("select count(*) from login_attempts where username='admins'")=="5")
 s,h,_=LOGIN(v,"admins","bad6"); check("6th try is blocked with a wait message", "Too many failed attempts" in al(h), al(h))
-s,h,_=LOGIN(client(),"admins","admins"); check("even the CORRECT password is refused while blocked", "Too many failed attempts" in al(h) and "Administrator" not in h, al(h))
+s,h,_=LOGIN(client(),"admins","admins"); check("even the CORRECT password is refused while blocked", "Too many failed attempts" in al(h) and "signed in as an administrator" not in h, al(h))
 s,h,_=LOGIN(client(),"dennis","123456"); check("other usernames are not affected", "Student" in h, al(h))
 sql("update login_attempts set attempted_at = NOW() - INTERVAL 16 MINUTE")
-s,h,_=LOGIN(client(),"admins","admins"); check("after the window passes, login works again", "Administrator" in h, al(h))
+s,h,_=LOGIN(client(),"admins","admins"); check("after the window passes, login works again", "signed in as an administrator" in h, al(h))
 check("successful login clears the counter", sql("select count(*) from login_attempts where username='admins'")=="0")
 sql("delete from login_attempts"); LOGIN(client(),"nobody","x'; DROP TABLE usertbl;--")
 check("long/odd usernames are stored safely, table intact", sql("select count(*) from login_attempts")=="1" and sql("select count(*) from usertbl")!="0")
@@ -37,7 +37,7 @@ def tryadd(msg,**kw):
 for name,kw,msg in [("bad email",{"email":"not-an-email"},"email address is not valid"),("short phone",{"cnumber":"123"},"7 to 11 digits"),("letters in phone",{"cnumber":"0912abc4567"},"7 to 11 digits"),
     ("future birth date",{"bdate":"2999-01-01"},"valid birth date"),("impossible date",{"bdate":"2005-02-31"},"valid birth date"),("no first name",{"fname":""},"First name"),("no address",{"address":""},"Address is required"),
     ("long address", {"address":"字"*501}, "500 characters"), ("long full name", {"fname":"a"*50,"lname":"b"*50}, "100 characters"),
-    ("no gender",{"gender":""},"gender"),("bad civil status",{"cstatus":"x"},"civil status"),("no year level",{"yrlvlsec":""},"Year Level")]:
+    ("no gender",{"gender":""},"gender"),("bad civil status",{"cstatus":"x"},"civil status"),("no year level",{"yrlvlsec":""},"year level")]:
     ok,m=tryadd(msg,**kw); check("rejected: "+name,ok,m)
 s,h,_=a("Admin/addnewuser.php",sp(token=tk,email="",cnumber="",bdate="")); check("birthdate is required", "Enter a birthdate" in al(h), al(h))
 s,h,_=a("Admin/addnewuser.php",sp(token=tk,email="",cnumber="")); check("email and phone are optional", "Student ID:" in al(h), al(h))

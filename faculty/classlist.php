@@ -31,7 +31,7 @@ if ($subject && ($_GET['format'] ?? '') === 'csv') {
     exit;
 }
 
-$pageTitle = $subject ? 'Class list: ' . $subject['subjectcode'] : 'Class lists';
+$pageTitle = $subject ? 'Class List: ' . $subject['subjectcode'] : 'Class Lists';
 require __DIR__ . '/../includes/workspace_top.php';
 
 if (!$subject) {
@@ -44,7 +44,7 @@ if (!$subject) {
 </tbody></table></div>
 <?php } else {
     $approved = count(array_filter($students, fn($st) => $st['approved'])); ?>
-<p class="no-print"><a href="classlist.php">All class lists</a></p>
+<p class="no-print"><a href="classlist.php">All Class Lists</a></p>
 <dl class="class-details">
     <div><dt>Subject</dt><dd><?= h($subject['subjectcode'] . ' · ' . $subject['subjecttitle']) ?></dd></div>
     <div><dt>Instructor</dt><dd><?= h(faculty_name($conn, $facultyID)) ?></dd></div>
@@ -54,7 +54,7 @@ if (!$subject) {
 </dl>
 <?php if ($students) { ?>
 <div class="actions no-print">
-    <button class="secondary" onclick="window.print()">Print class list</button>
+    <button class="secondary" onclick="window.print()">Print Class List</button>
     <a class="btn secondary" href="?subject=<?= (int)$subject['ID'] ?>&amp;format=csv" download>Download CSV</a>
 </div>
 <?php } ?>

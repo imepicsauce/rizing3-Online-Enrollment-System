@@ -31,7 +31,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <form class="enrollment-controls no-print" method="get" action="enroll.php">
 <label for="sem">Semester</label><select id="sem" name="sem">
 <?php foreach ($terms as $name => $item) { ?><option value="<?= h($name) ?>" <?= $name === $semester ? 'selected' : '' ?>><?= h($name) ?></option><?php } ?>
-</select><button class="secondary" id="switch-term">View semester</button>
+</select><button class="secondary" id="switch-term">View Semester</button>
 </form>
 <section class="enrollment-context">
 <div><strong><?= h(strtoupper($rows['course'])) ?></strong><span class="term-state"><?= h($term['status']) ?></span></div>
@@ -39,7 +39,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php if ($term['formID']) { [$label, $link] = student_term_action($semester, $term); ?>
 <p>You already submitted an enrollment form for this semester. <a href="<?= h($link) ?>"><?= h($label) ?></a></p>
 <?php } ?>
-<details id="calendar" class="term-calendar" <?= ($_GET['calendar'] ?? '') === '1' ? 'open' : '' ?>><summary>Full enrollment calendar</summary>
+<details id="calendar" class="term-calendar" <?= ($_GET['calendar'] ?? '') === '1' ? 'open' : '' ?>><summary>Full Enrollment Calendar</summary>
 <div class="scroll"><table><caption>Academic year <?= h(SCHOOL_YEAR) ?> · Manila time</caption>
 <thead><tr><th>Semester</th><th>Registration opens</th><th>Adjustment begins</th><th>Last day</th><th>Status</th></tr></thead><tbody>
 <?php foreach ($terms as $name => $item) { $w = $item['window']; ?>
@@ -47,7 +47,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php foreach (['starts','adjustment','ends'] as $field) { ?><td><?= $w ? h((new DateTimeImmutable($w[$field]))->format('M j, Y')) : '—' ?></td><?php } ?>
 <td><?= h($item['phase']) ?></td></tr><?php } ?></tbody></table></div></details>
 </section>
-<h2><?= $canChoose ? 'Choose subjects' : 'Subjects offered' ?></h2>
+<h2><?= $canChoose ? 'Choose Subjects' : 'Subjects offered' ?></h2>
 <form id="selection" method="post" action="showsubs.php">
 <?= csrf_field() ?><input type="hidden" name="sem" value="<?= h($semester) ?>">
 <div class="scroll"><table><thead><tr><th>Select</th><th>Subject code</th><th>Subject title</th><th>Class meeting</th><th>Room</th><th>Units</th></tr></thead><tbody>
@@ -55,7 +55,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php while ($s = $subjects->fetch_assoc()) { ?>
 <tr><td><input <?= !$canChoose ? 'disabled' : '' ?> type="checkbox" name="subject[]" aria-label="Select <?= h($s['subjectcode']) ?>" value="<?= h($s['subjectcode']) ?>" data-units="<?= (int)$s['numofunits'] ?>" <?= in_array($s['subjectcode'], $selected, true) ? 'checked' : '' ?>></td><td><?= h($s['subjectcode']) ?></td><td><?= h($s['subjecttitle']) ?><?php if ($s['description']) { ?><details><summary>Description</summary><?= h($s['description']) ?></details><?php } ?></td><td><?= h(trim($s['day'].' '.$s['time']) ?: 'To be announced') ?></td><td><?= h($s['room'] ?: 'To be announced') ?></td><td><?= (int)$s['numofunits'] ?></td></tr>
 <?php } ?></tbody></table></div>
-<?php if ($canChoose) { ?><div class="summary"><output id="units" aria-live="polite"></output><input type="submit" name="register" value="Review enrollment" <?= !$subjects->num_rows ? 'disabled' : '' ?>></div><?php } ?>
+<?php if ($canChoose) { ?><div class="summary"><output id="units" aria-live="polite"></output><input type="submit" name="register" value="Review Enrollment" <?= !$subjects->num_rows ? 'disabled' : '' ?>></div><?php } ?>
 </form>
 <script>
 const semesterSelect = document.getElementById('sem');

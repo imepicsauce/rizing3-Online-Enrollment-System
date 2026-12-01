@@ -57,11 +57,11 @@ require __DIR__ . '/../includes/workspace_top.php';
 <label>Semester<select name="semester"><option value="">All semesters</option><?php foreach (SEMESTERS as $sem) { ?><option <?= $sem === $semester ? 'selected' : '' ?>><?= h($sem) ?></option><?php } ?></select></label>
 <label>Status<select name="status"><?php foreach (['pending'=>'Pending','approved'=>'Approved','all'=>'All statuses'] as $key=>$label) { ?><option value="<?= $key ?>" <?= $key === $status ? 'selected' : '' ?>><?= $label ?></option><?php } ?></select></label>
 <label>Student name or ID<input type="search" name="q" value="<?= h($search) ?>"></label>
-<button>Apply filters</button><a href="approvals.php">Reset</a></form>
+<button>Apply Filters</button><a href="approvals.php">Reset</a></form>
 <p><?= $forms->num_rows ?> matching <?= $forms->num_rows === 1 ? 'form' : 'forms' ?> · <?= h($year ?: 'All years') ?> · <?= h($semester ?: 'All semesters') ?></p><div class="scroll"><table class="data-table">
 			<thead>
 				<tr>
-					<th>Form</th><th>Student No.</th><th>Name</th><th>Course / Year</th><th>Subjects</th><th>Units</th><th>Semester</th><th>Status</th><th>Action</th>
+					<th>Form</th><th>Student no.</th><th>Name</th><th>Course / year</th><th>Subjects</th><th>Units</th><th>Semester</th><th>Status</th><th>Action</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -85,7 +85,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 							<?php echo csrf_field(); ?>
 							<input type="hidden" name="form_id" value="<?php echo (int)$f['ID']; ?>">
 							<input type="hidden" name="action" value="<?php echo $isApproved ? 'pending' : 'approve'; ?>">
-							<button type="submit" class="link-button" aria-label="<?= h(($isApproved ? 'Set to pending' : 'Approve').' · '.$f['studentID'].' · '.$f['semester'].' '.$f['school_year']) ?>"><?php echo $isApproved ? 'Set to pending' : 'Approve'; ?></button>
+							<button type="submit" class="link-button" aria-label="<?= h(($isApproved ? 'Set to Pending' : 'Approve').' · '.$f['studentID'].' · '.$f['semester'].' '.$f['school_year']) ?>"><?php echo $isApproved ? 'Set to Pending' : 'Approve'; ?></button>
 						</form>
 					</td>
 				</tr>

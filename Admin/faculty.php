@@ -74,7 +74,7 @@ $subjects = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $unassigned = count(array_filter($subjects, fn($s) => !$s['facultyID']));
 $query = '?' . http_build_query(array_filter(['program' => $program, 'semester' => $semester, 'teacher' => $teacher], 'strlen'));
 
-$pageTitle = 'Faculty access';
+$pageTitle = 'Faculty Access';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <p>Faculty can view schedules and class lists for assigned subjects. Only registrars can manage records or approve enrollments.</p>
@@ -87,7 +87,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php foreach (SEMESTERS as $term) { ?><option<?= $term === $semester ? ' selected' : '' ?>><?= h($term) ?></option><?php } ?></select></label>
 <label>Instructor <select name="teacher"><option value="">Anyone</option><option value="none"<?= $teacher === 'none' ? ' selected' : '' ?>>Unassigned only</option>
 <?php foreach ($staff as $person) { ?><option value="<?= (int)$person['ID'] ?>"<?= $teacher === (string)$person['ID'] ? ' selected' : '' ?>><?= h($person['fullname']) ?></option><?php } ?></select></label>
-<button>Show subjects</button><?php if ($semester !== '' || $teacher !== '') { ?><a href="faculty.php?program=<?= h(rawurlencode($program)) ?>">Clear filters</a><?php } ?>
+<button>Show Subjects</button><?php if ($semester !== '' || $teacher !== '') { ?><a href="faculty.php?program=<?= h(rawurlencode($program)) ?>">Clear Filters</a><?php } ?>
 </form>
 
 <form method="post" class="assignment-sheet"><?= csrf_field() ?><input type="hidden" name="back" value="<?= h($query) ?>">
@@ -102,7 +102,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php foreach ($staff as $person) { ?><option value="<?= (int)$person['ID'] ?>"<?= $person['ID'] == $s['facultyID'] ? ' selected' : '' ?>><?= h($person['fullname']) ?></option><?php } ?>
 </select></td></tr>
 <?php } ?></tbody></table></div>
-<?php if ($subjects) { ?><div class="save-bar"><span id="pending-changes" aria-live="polite">Change any instructor, then save once.</span><button name="save">Save assignments</button></div><?php } ?>
+<?php if ($subjects) { ?><div class="save-bar"><span id="pending-changes" aria-live="polite">Change any instructor, then save once.</span><button name="save">Save Assignments</button></div><?php } ?>
 </form>
 
 <h2>Faculty members</h2>
@@ -110,10 +110,10 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php if (!$staff) { ?><tr><td colspan="4">No faculty accounts yet.</td></tr><?php } ?>
 <?php foreach ($staff as $person) { ?><tr><td><a href="?program=all&amp;teacher=<?= (int)$person['ID'] ?>"><?= h($person['fullname']) ?></a></td><td><?= h($person['username']) ?></td><td><?= (int)$person['subjects'] ?></td><td><?= (int)$person['units'] ?></td></tr><?php } ?>
 </tbody></table></div>
-<details class="add-faculty"<?= $staff ? '' : ' open' ?>><summary>Add faculty member</summary>
+<details class="add-faculty"<?= $staff ? '' : ' open' ?>><summary>Add Faculty Member</summary>
 <form class="toolbar registrar-filters" method="post"><?= csrf_field() ?><input type="hidden" name="back" value="<?= h($query) ?>">
 <label>Full name <input name="name" required maxlength="100"></label><label>Username <input name="login" maxlength="50" required></label>
-<label>Password <input type="password" name="password" minlength="10" required autocomplete="new-password"></label><button name="create">Add faculty</button></form>
+<label>Password <input type="password" name="password" minlength="10" required autocomplete="new-password"></label><button name="create">Add Faculty</button></form>
 </details>
 <script>
 // Count unsaved instructor changes so the registrar knows to save.

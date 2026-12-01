@@ -13,7 +13,7 @@
         <label>Username *
             <input type='text' required='required' maxlength='50' <?= $fixedID ? 'readonly' : '' ?> id="username"  name='username' value="<?php echo sf_val($v, 'username'); ?>"/>
         </label>
-        <label>Reset Password (leave blank to keep current)
+        <label>Reset password (leave blank to keep current)
             <input type='password' maxlength='50' id="password" name='password' autocomplete="new-password"/>
         </label>
     </div>

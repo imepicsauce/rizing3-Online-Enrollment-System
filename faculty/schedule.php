@@ -26,13 +26,13 @@ foreach ($meetings as $i => $m) {
     $lanes[$i] = $lane;
 }
 
-$pageTitle = 'Weekly schedule';
+$pageTitle = 'Weekly Schedule';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <nav class="term-switch no-print" aria-label="Semester">
 <?php foreach (SEMESTERS as $term) { ?><a href="?sem=<?= h(rawurlencode($term)) ?>"<?= $term === $semester ? ' aria-current="page"' : '' ?>><?= h($term) ?></a><?php } ?>
 </nav>
-<div class="actions no-print"><button class="secondary" onclick="window.print()">Print schedule</button></div>
+<div class="actions no-print"><button class="secondary" onclick="window.print()">Print Schedule</button></div>
 <p class="print-heading"><b>Instructor:</b> <?= h(faculty_name($conn, $facultyID)) ?> · <b>Semester:</b> <?= h($semester . ' ' . SCHOOL_YEAR) ?></p>
 
 <?php if ($conflicts) { ?>

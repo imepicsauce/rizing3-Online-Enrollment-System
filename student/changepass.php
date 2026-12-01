@@ -37,7 +37,7 @@ if (isset($_POST['cpass'])) {
 	}
 }
 
-$pageTitle = 'Change password';
+$pageTitle = 'Change Password';
 require __DIR__ . '/../includes/workspace_top.php';
 ?>
 <?php if ($firstLogin) { ?><p>Enter your birthdate as the current password. Choose a private password of at least 10 characters to continue to enrollment.</p><?php } ?>
@@ -45,6 +45,6 @@ require __DIR__ . '/../includes/workspace_top.php';
 <label for="current">Current password</label><input id="current" type="password" autocomplete="current-password" name="opassword" required>
 <label for="new">New password</label><input id="new" type="password" autocomplete="new-password" name="password" required>
 <label for="repeat">Confirm new password</label><input id="repeat" type="password" autocomplete="new-password" name="password2" required>
-<div class="actions"><input type="submit" name="cpass" value="Change password"><?php if (!$firstLogin) { ?><a href="studentprofile.php">Return to profile</a><?php } ?></div>
+<div class="actions"><input type="submit" name="cpass" value="Change Password"><?php if (!$firstLogin) { ?><a href="studentprofile.php">Return to Profile</a><?php } ?></div>
 </form>
 <?php require __DIR__ . '/../includes/workspace_bottom.php'; ?>

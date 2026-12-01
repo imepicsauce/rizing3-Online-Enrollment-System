@@ -19,11 +19,11 @@ require __DIR__ . '/../includes/workspace_top.php';
 <section class="feature"><h2><?= $pendingForms ?> pending <?= $pendingForms === 1 ? 'form' : 'forms' ?></h2>
 <p><?= h($year) ?> · <?= h($semester ?: 'All semesters') ?></p>
 <p><?= $pendingForms ? 'Review submitted subjects and units before approving each enrollment.' : 'Your approval queue is clear.' ?></p>
-<a class="btn" href="approvals.php">Review pending forms</a></section>
+<a class="btn" href="approvals.php">Review Pending Forms</a></section>
 <h2>Registrar tasks</h2>
-<div class="term"><strong>Enrollment applications</strong><span><?= $pendingApplications ? $pendingApplications . ' waiting for review' : 'No applications waiting' ?></span><a href="applications.php">Review applications</a></div>
-<div class="term"><strong>Enrollment calendar</strong><span>Registration, adjustment and closing dates</span><a href="calendar.php">Manage dates</a></div>
-<div class="term"><strong>Student records</strong><span>Accounts, profiles and password resets</span><a href="userreg.php">Manage students</a></div>
-<div class="term"><strong>Academic catalog</strong><span>Subject offerings and degree programs</span><a href="subjectreg.php">Manage subjects</a><a href="courses.php">Courses</a></div>
-<div class="term"><strong>Enrollment report</strong><span>Submitted forms across semesters</span><a href="report.php">View report</a></div>
+<div class="term"><strong>Enrollment applications</strong><span><?= $pendingApplications ? $pendingApplications . ' waiting for review' : 'No applications waiting' ?></span><a href="applications.php">Review Applications</a></div>
+<div class="term"><strong>Enrollment calendar</strong><span>Registration, adjustment and closing dates</span><a href="calendar.php">Manage Dates</a></div>
+<div class="term"><strong>Student records</strong><span>Accounts, profiles and password resets</span><a href="userreg.php">Manage Students</a></div>
+<div class="term"><strong>Academic catalog</strong><span>Subject offerings and degree programs</span><a href="subjectreg.php">Manage Subjects</a><a href="courses.php">Courses</a></div>
+<div class="term"><strong>Enrollment Report</strong><span>Submitted forms across semesters</span><a href="report.php">View Report</a></div>
 <?php require __DIR__ . '/../includes/workspace_bottom.php'; ?>
