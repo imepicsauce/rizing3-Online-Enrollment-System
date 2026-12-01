@@ -193,3 +193,56 @@ tr[id^="form-"]:target {background:#fbefdf;outline:2px solid var(--accent);outli
 .application-actions form {display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
 .application-actions label {display:grid;gap:.3rem;font-size:.9rem;font-weight:550}
 .application-actions .confirm-action form {margin-top:.6rem}
+
+/* Phones: one scrolling menu row, card layouts for wide tables, schedule as a list */
+.day-list {display:none}
+@media (max-width:800px) {
+  nav.container {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  nav.container::-webkit-scrollbar {display:none}
+  nav.container a {flex:none;white-space:nowrap;padding:.6rem .7rem}
+}
+@media (max-width:700px) {
+  /* Faculty Access: each subject is a card with the instructor picker under it. */
+  .assignment-sheet .scroll {overflow:visible}
+  .assignment-sheet table,.assignment-sheet tbody {display:block;background:none}
+  .assignment-sheet thead {display:none}
+  .assignment-sheet tr {display:flex;flex-wrap:wrap;gap:.15rem .7rem;background:white;border:1px solid var(--line);padding:.8rem .9rem;margin-bottom:.6rem}
+  .assignment-sheet tr.unassigned {border-left:4px solid var(--accent)}
+  .assignment-sheet tr.unassigned td:first-child {box-shadow:none}
+  .assignment-sheet td {border:0;padding:0;color:var(--muted);font-size:.88rem}
+  .assignment-sheet td:first-child {flex-basis:100%;color:var(--ink);font-size:1rem}
+  .assignment-sheet td:last-child {flex-basis:100%;margin-top:.5rem}
+  .assignment-sheet select {width:100%;min-width:0;padding:.6rem}
+  .save-bar {flex-wrap:wrap}
+  .save-bar span {flex:1 1 12rem}
+
+  /* Student subject picker: tap anywhere on the title to select. */
+  .subject-picker,.subject-picker tbody {display:block;background:none}
+  .subject-picker thead {display:none}
+  .subject-picker tr {display:grid;grid-template-columns:2.4rem auto 1fr;gap:.1rem .9rem;align-items:baseline;background:white;border:1px solid var(--line);padding:.8rem .9rem;margin-bottom:.6rem}
+  .subject-picker td {border:0;padding:0}
+  .subject-picker td:first-child {grid-row:1 / span 4;align-self:start;padding-top:.15rem}
+  .subject-picker .code {grid-column:2 / -1;font-size:.82rem;font-weight:650;color:var(--accent);white-space:nowrap}
+  .subject-picker .title {grid-column:2 / -1;font-weight:600}
+  .subject-picker .title label {cursor:pointer}
+  .subject-picker td[data-label] {font-size:.86rem;color:var(--muted);white-space:nowrap}
+  .subject-picker td[data-label="Meets"] {grid-row:3;grid-column:2 / -1;white-space:normal;margin-top:.2rem}
+  .subject-picker td[data-label="Room"] {grid-row:4;grid-column:2}
+  .subject-picker td[data-label="Units"] {grid-row:4;grid-column:3}
+  .subject-picker td[data-label]::before {content:attr(data-label) ' ';font-weight:650}
+  .subject-picker td[colspan] {grid-column:1 / -1}
+  .subject-picker + .summary, .scroll:has(.subject-picker) {overflow:visible}
+
+  /* Weekly schedule: a list by day replaces the grid. */
+  .tt-wrap {display:none}
+  .day-list {display:block}
+  .day-list section {margin-bottom:1.2rem}
+  .day-list h2 {font-size:1.35rem;margin:1.2rem 0 .5rem}
+  .day-list ul {list-style:none;margin:0;padding:0}
+  .day-list li {background:white;border:1px solid var(--line);border-left:4px solid var(--accent);padding:.7rem .85rem;margin-bottom:.5rem}
+  .day-list li.conflict {border-left-color:#a1261b;background:#fbeeec}
+  .day-list .when {display:block;font-size:.85rem;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+  .day-list li.conflict .when {color:#a1261b}
+  .day-list .where {display:block;font-size:.86rem;color:var(--muted);margin-top:.15rem}
+}
+@media print {.tt-wrap {display:block!important}.day-list {display:none!important}}

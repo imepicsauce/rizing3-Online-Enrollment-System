@@ -43,7 +43,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <?php if (!$subjects) { ?>
 <p>You have no subjects assigned for <?= h($semester) ?>.</p>
 <?php } else { ?>
-<div class="scroll"><div class="timetable" style="--days:<?= $days ?>;--rows:<?= ($last - $first) / 30 ?>">
+<div class="scroll tt-wrap"><div class="timetable" style="--days:<?= $days ?>;--rows:<?= ($last - $first) / 30 ?>">
 <?php for ($d = 0; $d < $days; $d++) { ?><div class="tt-day" style="grid-column:<?= $d + 2 ?>" aria-hidden="true"><?= h(substr(WEEKDAYS[$d], 0, 3)) ?></div><?php } ?>
 <?php for ($t = $first; $t < $last; $t += 60) { ?>
 <div class="tt-hour" style="grid-row:<?= $row($t) ?> / span 2" aria-hidden="true"><?= h(format_minutes($t)) ?></div>
@@ -61,6 +61,17 @@ require __DIR__ . '/../includes/workspace_top.php';
 </div>
 <?php } ?>
 </div></div>
+<?php // Phones get a list by day instead of the grid. ?>
+<div class="day-list">
+<?php foreach (array_unique(array_column($meetings, 'day')) as $day) { ?>
+<section><h2><?= h(WEEKDAYS[$day]) ?></h2><ul>
+<?php foreach ($meetings as $m) { if ($m['day'] !== $day) { continue; } $s = $m['subject']; ?>
+<li<?= $m['conflict'] ? ' class="conflict"' : '' ?>><span class="when"><?= h(format_minutes($m['start']) . '–' . format_minutes($m['end'])) ?></span>
+<strong><?= h($s['subjectcode']) ?></strong> <?= h($s['subjecttitle']) ?>
+<span class="where"><?= h(trim($s['room']) ?: 'Room to be announced') ?><?= $m['conflict'] ? ' · Overlaps another class' : '' ?> · <a href="classlist.php?subject=<?= (int)$s['ID'] ?>"><?= (int)$s['approved_count'] ?> <?= $s['approved_count'] == 1 ? 'student' : 'students' ?></a></span></li>
+<?php } ?></ul></section>
+<?php } ?>
+</div>
 <?php } ?>
 
 <?php if ($unplaced) { ?>

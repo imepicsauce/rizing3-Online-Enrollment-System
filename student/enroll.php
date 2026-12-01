@@ -50,10 +50,11 @@ require __DIR__ . '/../includes/workspace_top.php';
 <h2><?= $canChoose ? 'Choose Subjects' : 'Subjects offered' ?></h2>
 <form id="selection" method="post" action="showsubs.php">
 <?= csrf_field() ?><input type="hidden" name="sem" value="<?= h($semester) ?>">
-<div class="scroll"><table><thead><tr><th>Select</th><th>Subject code</th><th>Subject title</th><th>Class meeting</th><th>Room</th><th>Units</th></tr></thead><tbody>
+<div class="scroll"><table class="subject-picker"><thead><tr><th>Select</th><th>Subject code</th><th>Subject title</th><th>Class meeting</th><th>Room</th><th>Units</th></tr></thead><tbody>
 <?php if (!$subjects->num_rows) { ?><tr><td colspan="6">No subjects are offered for your program this semester.</td></tr><?php } ?>
-<?php while ($s = $subjects->fetch_assoc()) { ?>
-<tr><td><input <?= !$canChoose ? 'disabled' : '' ?> type="checkbox" name="subject[]" aria-label="Select <?= h($s['subjectcode']) ?>" value="<?= h($s['subjectcode']) ?>" data-units="<?= (int)$s['numofunits'] ?>" <?= in_array($s['subjectcode'], $selected, true) ? 'checked' : '' ?>></td><td><?= h($s['subjectcode']) ?></td><td><?= h($s['subjecttitle']) ?><?php if ($s['description']) { ?><details><summary>Description</summary><?= h($s['description']) ?></details><?php } ?></td><td><?= h(trim($s['day'].' '.$s['time']) ?: 'To be announced') ?></td><td><?= h($s['room'] ?: 'To be announced') ?></td><td><?= (int)$s['numofunits'] ?></td></tr>
+<?php $row = 0; while ($s = $subjects->fetch_assoc()) { ?>
+<?php $pick = 'pick-' . (++$row); ?>
+<tr><td><input id="<?= $pick ?>" <?= !$canChoose ? 'disabled' : '' ?> type="checkbox" name="subject[]" aria-label="Select <?= h($s['subjectcode']) ?>" value="<?= h($s['subjectcode']) ?>" data-units="<?= (int)$s['numofunits'] ?>" <?= in_array($s['subjectcode'], $selected, true) ? 'checked' : '' ?>></td><td class="code"><?= h($s['subjectcode']) ?></td><td class="title"><label for="<?= $pick ?>"><?= h($s['subjecttitle']) ?></label><?php if ($s['description']) { ?><details><summary>Description</summary><?= h($s['description']) ?></details><?php } ?></td><td data-label="Meets"><?= h(trim($s['day'].' '.$s['time']) ?: 'To be announced') ?></td><td data-label="Room"><?= h($s['room'] ?: 'To be announced') ?></td><td data-label="Units"><?= (int)$s['numofunits'] ?></td></tr>
 <?php } ?></tbody></table></div>
 <?php if ($canChoose) { ?><div class="summary"><output id="units" aria-live="polite"></output><input type="submit" name="register" value="Review Enrollment" <?= !$subjects->num_rows ? 'disabled' : '' ?>></div><?php } ?>
 </form>
