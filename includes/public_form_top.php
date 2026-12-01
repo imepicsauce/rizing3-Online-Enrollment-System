@@ -3,7 +3,7 @@
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= h($pageTitle) ?> · Rizing University</title>
-<link rel="icon" type="image/png" href="assets/img/crest-orange.png"><link rel="stylesheet" href="assets/css/workspace.css"><link rel="stylesheet" href="assets/css/feedback.css"><link rel="stylesheet" href="assets/css/motion.css"></head>
+<link rel="icon" type="image/png" href="assets/img/crest-orange.png"><link rel="stylesheet" href="<?= asset_v('assets/css/workspace.css') ?>"><link rel="stylesheet" href="<?= asset_v('assets/css/feedback.css') ?>"><link rel="stylesheet" href="<?= asset_v('assets/css/motion.css') ?>"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="bar"><a class="brand" href="./"><img class="mark" src="assets/img/crest-white.png" width="48" height="48" alt="">Rizing University</a>
 <nav class="identity" aria-label="Admissions"><a href="apply.php">Apply</a><a href="status.php">Application Status</a><a href="portal.php">Portal Sign In</a></nav></div></header>

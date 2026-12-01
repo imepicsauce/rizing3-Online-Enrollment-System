@@ -246,3 +246,60 @@ tr[id^="form-"]:target {background:#fbefdf;outline:2px solid var(--accent);outli
   .day-list .where {display:block;font-size:.86rem;color:var(--muted);margin-top:.15rem}
 }
 @media print {.tt-wrap {display:block!important}.day-list {display:none!important}}
+
+/* Phones: a calmer, more compact layout for every workspace page */
+@media (max-width:800px) {
+  .bar {flex-wrap:nowrap;padding:.65rem 0;gap:.75rem}
+  .brand {font-size:1.15rem;gap:.5rem;white-space:nowrap}
+  .mark {width:2.1rem;height:2.1rem}
+  .identity {gap:.8rem;font-size:.82rem;flex:none}
+  .bar:has(nav.identity) {flex-wrap:wrap}
+  nav.identity {width:100%;justify-content:space-between;gap:.5rem}
+  .student-identity > span {display:none}
+  .student-identity strong {max-width:7.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .layout {width:min(100% - 2rem,1580px)}
+  nav.container {padding:.35rem 0;margin:0 -1rem;padding-inline:.6rem;border-bottom:1px solid var(--line)}
+  nav.container a {font-size:.9rem;border-radius:999px;padding:.45rem .8rem}
+  nav.container a[aria-current] {background:var(--accent);color:white}
+  main {padding:.9rem 0 2.5rem}
+  .context {display:none}
+  h1 {font-size:2.05rem;margin:.6rem 0 1rem;line-height:1.1}
+  h2 {font-size:1.45rem;margin:1.6rem 0 .7rem}
+  p {font-size:.95rem}
+  .portal-notice {padding:.65rem .85rem;font-size:.92rem;margin-bottom:.8rem}
+  .feature {padding:1.15rem}
+  .feature h2 {font-size:1.45rem}
+  .registrar-filters {display:grid;grid-template-columns:1fr 1fr;gap:.7rem;padding:.85rem;border-left-width:2px}
+  .registrar-filters label {min-width:0}
+  .registrar-filters select,.registrar-filters input {width:100%;min-width:0}
+  .registrar-filters button,.registrar-filters > a {grid-column:1 / -1;text-align:center}
+  .registrar-filters button {width:100%}
+  .term {gap:.3rem .9rem;padding:.9rem 0}
+  .term strong {flex-basis:100%}
+  .actions {gap:.6rem}
+  .stats {grid-template-columns:1fr 1fr;gap:.8rem;padding:.9rem}
+  .stats dd {font-size:1.6rem}
+  dl {padding:.9rem;gap:.7rem}
+  .term-switch a {flex:1;text-align:center}
+  #footer {font-size:.78rem;padding:1rem;line-height:1.5}
+
+  /* Data tables become one card per row: "Column  value". */
+  .scroll:has(table.cards) {overflow:visible}
+  table.cards,table.cards tbody {display:block;background:none}
+  table.cards thead,table.cards caption {display:none}
+  table.cards tr {display:block;background:white;border:1px solid var(--line);padding:.55rem .85rem;margin-bottom:.6rem}
+  table.cards td,table.cards tbody th {display:block;position:relative;padding:.3rem 0 .3rem 36%;min-height:1.9rem;border:0;font-size:.92rem;text-align:left!important;background:none}
+  table.cards td::before,table.cards tbody th::before {content:attr(data-label);position:absolute;left:0;top:.42rem;width:33%;color:var(--muted);font-size:.8rem;font-weight:600;line-height:1.3}
+  table.cards td[data-label=""] {padding-left:0}
+  table.cards td[data-label=""]::before {content:none}
+  table.cards tr > :first-child {font-weight:650}
+  table.cards tr:has(> td[colspan]) {background:none;border-style:dashed;text-align:center}
+}
+@media (max-width:420px) {
+  .student-identity {display:none}
+}
+@media (max-width:340px) {
+  .registrar-filters {grid-template-columns:1fr}
+  table.cards td,table.cards tbody th {padding-left:0;padding-top:1.4rem}
+  table.cards td::before,table.cards tbody th::before {top:.3rem;width:auto}
+}

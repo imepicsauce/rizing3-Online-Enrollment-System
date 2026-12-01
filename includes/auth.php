@@ -26,6 +26,12 @@ function require_role($role) {
 	}
 }
 
+// Stylesheet URL with a version tag that changes whenever the file changes, so browsers fetch updates.
+function asset_v($href) {
+	$file = __DIR__ . '/../' . preg_replace('#^(\.\./)+#', '', $href);
+	return h($href . (is_file($file) ? '?v=' . filemtime($file) : ''));
+}
+
 // Escape a value for safe output inside HTML.
 function h($v) {
 	return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');

@@ -24,8 +24,8 @@ try {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rizing University · Enrollment</title>
 <link rel="icon" type="image/png" href="assets/img/crest-orange.png">
-<link rel="stylesheet" href="assets/css/public.css">
-<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="<?= asset_v('assets/css/public.css') ?>">
+<link rel="stylesheet" href="<?= asset_v('assets/css/motion.css') ?>">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>

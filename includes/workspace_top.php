@@ -33,9 +33,9 @@ $activePage = $parentPages[$current] ?? $current;
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= h($pageTitle) ?> · Rizing University</title>
 <link rel="icon" type="image/png" href="../assets/img/crest-orange.png">
-<link rel="stylesheet" href="../assets/css/workspace.css">
-<link rel="stylesheet" href="../assets/css/feedback.css">
-<link rel="stylesheet" href="../assets/css/motion.css">
+<link rel="stylesheet" href="<?= asset_v('../assets/css/workspace.css') ?>">
+<link rel="stylesheet" href="<?= asset_v('../assets/css/feedback.css') ?>">
+<link rel="stylesheet" href="<?= asset_v('../assets/css/motion.css') ?>">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
