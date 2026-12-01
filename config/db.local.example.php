@@ -4,5 +4,5 @@ return [
 	'host' => 'localhost',
 	'user' => 'enroll_app',
 	'pass' => 'change-me',
-	'name' => 'online_enroll',
+	'name' => 'rizing_enrollment',
 ];

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Runs the automated tests for the Online Enrollment System.
 
-What it does (it never touches your real `online_enroll` database):
-  1. creates a separate TEST database (default name: online_enroll_test) from database/online_enroll.sql
+What it does (it never touches your real `rizing_enrollment` database):
+  1. creates a separate TEST database (default name: rizing_enrollment_test) from database/rizing_enrollment.sql
   2. starts PHP's built-in web server on a spare port, pointed at that test database
   3. runs every suite in tests/suites (resetting the test database before each one)
   4. stops the server and deletes the test database
@@ -58,7 +58,7 @@ def main():
     ap.add_argument("--port", type=int, default=3306, help="MySQL port (default 3306)")
     ap.add_argument("--user", default="root")
     ap.add_argument("--password", default="")
-    ap.add_argument("--db", default="online_enroll_test", help="name of the throwaway test database; must end with _test")
+    ap.add_argument("--db", default="rizing_enrollment_test", help="name of the throwaway test database; must end with _test")
     ap.add_argument("--http-port", type=int, default=8123, help="port for the temporary web server (default 8123)")
     ap.add_argument("--only", help="run only suites whose file name contains this text, e.g. 3")
     ap.add_argument("--browser", action="store_true", help="also run the real-browser tests (needs: pip install playwright; playwright install chromium)")
@@ -78,11 +78,11 @@ def main():
     if r.returncode != 0:
         sys.exit("Cannot connect to MySQL at %s:%s as %s. Is MySQL running (XAMPP Control Panel)?\n%s" % (args.host, args.port, args.user, r.stderr))
 
-    # The schema file creates/uses `online_enroll`; point it at the test database instead.
-    with open(os.path.join(REPO, "database", "online_enroll.sql"), encoding="utf-8") as f:
+    # The schema file creates/uses `rizing_enrollment`; point it at the test database instead.
+    with open(os.path.join(REPO, "database", "rizing_enrollment.sql"), encoding="utf-8") as f:
         schema = f.read()
-    assert "`online_enroll`" in schema
-    schema = schema.replace("`online_enroll`", "`%s`" % args.db)
+    assert "`rizing_enrollment`" in schema
+    schema = schema.replace("`rizing_enrollment`", "`%s`" % args.db)
 
     # Most workflow suites exercise open enrollment irrespective of today's date.
     schema += """

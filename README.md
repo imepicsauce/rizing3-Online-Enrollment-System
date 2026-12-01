@@ -4,12 +4,17 @@ PHP and MySQL enrollment portal for students, faculty, and the registrar.
 
 ## Setup (XAMPP)
 1. Copy this folder into `htdocs`.
-2. Start Apache and MySQL, then open phpMyAdmin and use **Import** on the server's start page (not inside a database).
-3. Choose `database/online_enroll.sql`. It creates the `online_enroll` database and all tables.
-   Importing it again drops and recreates the tables, so it also resets the data to the sample set.
-4. Open `http://localhost/<folder-name>/` and log in with one of the sample accounts in the SQL file.
+2. Start Apache and MySQL in the XAMPP Control Panel.
+3. Open `http://localhost/<folder-name>/`. No import is needed: on the first page load the portal creates the
+   `rizing_enrollment` database and all its tables from `database/rizing_enrollment.sql`.
+   An existing database that already has its tables is never changed by this step.
+4. Log in with one of the sample accounts in the SQL file.
 
-Database settings live in one place: `config/db.php`.
+To reset to the sample data, drop the `rizing_enrollment` database in phpMyAdmin and reload the portal.
+Automatic setup needs a database user that may create databases (XAMPP's `root` can). With a restricted user,
+import `database/rizing_enrollment.sql` once in phpMyAdmin instead.
+
+Database settings live in one place: `config/connection.php` (override in `config/db.local.php`).
 
 ## Upgrading an existing installation
 
@@ -43,7 +48,7 @@ assets/js/           jQuery, DataTables, easing
 assets/img/          all images
 Admin/               admin pages; Admin/includes/ holds the admin menus
 student/             student pages; student/includes/ holds the student menus
-database/            online_enroll.sql (InnoDB tables with foreign keys)
+database/            rizing_enrollment.sql (InnoDB tables with foreign keys)
 ```
 
 ## Original notes
@@ -64,7 +69,7 @@ Done:
 
 ## Notes on passwords and settings
 
-- Passwords are stored hashed. The sample accounts in `database/online_enroll.sql` still have plain-text passwords; each is converted to a hash automatically the first time that user logs in.
+- Passwords are stored hashed. The sample accounts in `database/rizing_enrollment.sql` still have plain-text passwords; each is converted to a hash automatically the first time that user logs in.
 - School year, per-unit fee, entrance/internet/misc/lab/tutorial fees and the semester names are in `config/settings.php`.
 - Admins approve student enrollment forms from the **Approvals** page. A student can have one form per semester per school year; a pending form can be cancelled by the student, an approved one is locked.
 - Admins manage courses from the **Courses** page, and can edit any student (including resetting the password) or subject from the lists.

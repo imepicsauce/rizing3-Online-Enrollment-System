@@ -9,6 +9,7 @@ require_once __DIR__ . '/connection.php';
 try {
     $conn = enrollment_connection();
 } catch (mysqli_sql_exception $e) {
-	die("Could not connect to the database. Make sure MySQL is running and that "
-	  . "database/online_enroll.sql has been imported. (Settings: config/db.php or config/db.local.php.)");
+	error_log("Rizing enrollment database error: " . $e->getMessage());
+	die("Could not connect to the database. Make sure MySQL is running in the XAMPP Control Panel. "
+	  . "The database is created automatically on first use. (Settings: config/db.php or config/db.local.php.)");
 }

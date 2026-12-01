@@ -1,8 +1,8 @@
 -- ============================================================
---  online_enroll  (revised schema with working relationships)
+--  rizing_enrollment  (revised schema with working relationships)
 --
 --  WARNING: this file DROPS and recreates every table, so
---  importing it replaces all existing data in `online_enroll`.
+--  importing it replaces all existing data in `rizing_enrollment`.
 --
 --  Relationships
 --    usertbl.ID            <- studenttbl.accountID        (CASCADE)
@@ -14,9 +14,9 @@
 --    subjecttbl.ID         <- sched_tbl.subject_ID        (CASCADE)
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS `online_enroll`
+CREATE DATABASE IF NOT EXISTS `rizing_enrollment`
   DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `online_enroll`;
+USE `rizing_enrollment`;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;

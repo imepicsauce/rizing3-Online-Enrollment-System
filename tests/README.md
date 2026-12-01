@@ -4,7 +4,7 @@ These tests act like a user: they log in as the admin and as a student, add, edi
 things (a student opening admin pages, SQL injection, wrong tokens, a 6th wrong password...), and check that the system
 answers correctly. **Run them after every change** so you know right away if something that worked has broken.
 
-They never touch your real data. The runner creates a throwaway database called `online_enroll_test`, starts a temporary
+They never touch your real data. The runner creates a throwaway database called `rizing_enrollment_test`, starts a temporary
 web server on port 8123, runs everything against that, then deletes the test database and stops the server.
 
 ## What you need
@@ -51,7 +51,7 @@ Windows PowerShell: `python tests\run_tests.py | Select-String FAIL`. To see onl
 | `--port 3307` | if MySQL is not on the default port 3306 |
 | `--http-port 8200` | if port 8123 is already used by something else |
 | `--php PATH` / `--mysql PATH` | if the runner cannot find them, e.g. `--php D:\xampp\php\php.exe --mysql D:\xampp\mysql\bin\mysql.exe` |
-| `--keep` | keep the `online_enroll_test` database afterwards so you can look at it in phpMyAdmin |
+| `--keep` | keep the `rizing_enrollment_test` database afterwards so you can look at it in phpMyAdmin |
 
 ## What each file checks
 
