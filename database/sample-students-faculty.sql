@@ -51,9 +51,6 @@ CALL ru_seed_demo_person_2026('bsit', 'Mia', 'Reyes', 'Pilar Garcia', '2007-01-1
 CALL ru_seed_demo_person_2026('bscs', 'Nico', 'Santos', 'Arturo Ramos', '2007-02-15', '$2y$12$YPjXPvT61/kzZ7V/aQA4kulTMNyZgWyFUt5cPV5/VLdUCM6/QIYgi', '$2y$12$cRNPaXzhyXCh7nSAw0kHMes3PgoYGr.gfiPnqqtkRI2JPSdZH14Dy');
 CALL ru_seed_demo_person_2026('bsba', 'Bea', 'Flores', 'Elena Lim', '2007-03-15', '$2y$12$tQ5ApSSt2gdSje9/7VC.ne0ildiPi9MQnDKKmNiGfN7/pfnUMVuzO', '$2y$12$X5OXBwL1HhIsCkFkg.AVxOfi/XHgBFg93BYyaCmlndvQI0/5ipcPO');
 CALL ru_seed_demo_person_2026('bsa', 'Luis', 'Cruz', 'Ramon Mendoza', '2007-04-15', '$2y$12$X/aK.gthPfvLphSvlYi39OMCxuTY27Qku/AKYaxE/p6g1T852wela', '$2y$12$EeNYeW0V4osJEhVL1UrDhOv3cPkQaZDc1Rab/11dxSxbYf3MUY3Ii');
-CALL ru_seed_demo_person_2026('bsce', 'Rina', 'Mendoza', 'Sonia Reyes', '2007-08-15', '$2y$12$q8zkNeq7bX8VWbGuZxlY3eeQmza7KaErU0WXDGg5iTpJ4Fk3tVsV.', '$2y$12$uRCyNTEbga6bPYNTedSz0eC.pp835VpE7Jak5ENEWh2dKHtGs39my');
-CALL ru_seed_demo_person_2026('beed', 'Ella', 'Aquino', 'Cora Flores', '2007-10-15', '$2y$12$oAIdib7mJnJpLqUdHYyxH.2N8A19Z4q3Kghh1LWBMi7kAnj0U85Ba', '$2y$12$.ze5ZZQisZXyp5K8FD6pnu/sdoBxvjuBlyiq01/JR8OJc.ahB0NVe');
-CALL ru_seed_demo_person_2026('bspsych', 'Tala', 'Bautista', 'Rafael Cruz', '2007-11-15', '$2y$12$mTNWmjNCAsMAnEHaqu3eC.74WMl3FFqO92KKNv1ecc8oie3s.GxcW', '$2y$12$j/02UMRfXLppmqJuziPe7uY0A78hBL00ouusj07crzE8IzINNHfQe');
 COMMIT;
 DROP PROCEDURE ru_seed_demo_person_2026;
 -- Student usernames and initial passwords (changes required at first sign-in).

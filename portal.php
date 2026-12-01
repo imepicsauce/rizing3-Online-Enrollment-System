@@ -101,7 +101,7 @@ if (isset($_POST['submit'])) {
 <main class="login-spread">
 <section class="signin" aria-labelledby="login-title">
 <h1 id="login-title">Portal sign in</h1>
-<p>Students sign in with their student ID and current password. New students use their birthdate (YYYY-MM-DD) for the first sign-in. Staff use their assigned username.</p>
+<p>Students sign in with their student ID and password. Staff use their assigned username.</p>
 <?php render_notices(); ?>
 <form method="post" action="portal.php">
 <label for="username">Student ID or staff username</label><input id="username" name="username" value="<?= h($username ?? '') ?>" autocapitalize="none" spellcheck="false" autocomplete="username" required>
@@ -109,7 +109,7 @@ if (isset($_POST['submit'])) {
 <button type="button" id="visibility" aria-controls="password" hidden>Show password</button></div>
 <input class="button" type="submit" name="submit" value="Sign in">
 </form>
-<div class="account-help">New to Rizing? <a href="register.php">Create student account</a></div>
+<div class="account-help">New to Rizing? <a href="apply.php">Apply for enrollment</a>. Accepted applicant? <a href="register.php">Create your student account</a>.</div>
 </section>
 <aside class="login-photo" aria-label="Rizing University library illustration">
 <img src="assets/img/library.webp" alt="">

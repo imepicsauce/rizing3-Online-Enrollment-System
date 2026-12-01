@@ -128,7 +128,7 @@ footer span {font-family: var(--serif);}
 .guide-title strong {font-weight: 650; white-space: nowrap;}
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   list-style: none;
   margin: 1.8rem 0 0;
   padding: 0;
@@ -139,7 +139,7 @@ footer span {font-family: var(--serif);}
 .steps li + li {border-left: 1px solid var(--rule); padding-left: 2rem;}
 .steps li::before {content: counter(step, decimal-leading-zero); color: var(--accent); font: 1.4rem var(--serif);}
 .steps h3 {margin: .4rem 0; font-size: 1.28rem;}
-.steps p {max-width: 38ch;}
+.steps p {max-width: 34ch;}
 .about {padding-block: clamp(3rem, 5vw, 6rem); background: #e8e8e2;}
 .about-layout {display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center;}
 .about-layout img {width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover;}
@@ -179,3 +179,7 @@ footer span {font-family: var(--serif);}
 .calendar-term dl div {padding:.22rem 0;}
 .calendar-term dt {color:var(--muted);}
 .calendar-term dd {margin:0;font-variant-numeric:tabular-nums;}
+@media (min-width: 741px) and (max-width: 1050px) {
+  .steps {grid-template-columns: repeat(2, 1fr);}
+  .steps li:nth-child(3) {border-left: 0; padding-left: 0;}
+}

@@ -34,8 +34,61 @@ for name in ["faculty_one", "faculty_two"]:
     html = faculty("faculty/index.php")[1]
     check("faculty schedule reflects current assignment to " + name, ("IT201" in html) == (name == "faculty_one"))
     check("other subjects stay private", "IT202" not in html)
+
+# Faculty dashboard, weekly schedule and class lists.
+original = sql("SELECT CONCAT_WS('|', semester, day, time, room) FROM subjecttbl WHERE ID=" + subject).split("|")
+sql("UPDATE subjecttbl SET semester='', day='MW', time='08:00-11:00', room='R-201' WHERE ID=" + subject)
+sql("UPDATE subjecttbl SET semester='', day='Monday', time='10:00-12:00', room='' WHERE subjectcode='IT202'")
+other = sql("SELECT ID FROM subjecttbl WHERE subjectcode='IT202'")
+faculty_one = sql("SELECT ID FROM usertbl WHERE username='faculty_one'")
+for assigned in [subject, other]:
+    admin(faculty_page, {"token": csrf, "subject": assigned, "faculty": faculty_one})
+sql("DELETE FROM student_subject")
+sql("INSERT INTO student_subject (studentID, subjects, totalunits, approved, semester, school_year) "
+    "SELECT '2014-052', 'IT201,IT202', 4, 1, '1st Sem', '2026 - 2027'")
+html = faculty("faculty/index.php")[1]
+check("faculty dashboard lists subjects with student counts and class list links",
+      "IT201" in html and "1 approved" in html and f"classlist.php?subject={subject}" in html)
+check("dashboard flags a missing room and an overlapping class",
+      "IT202 has no room yet" in html and "IT201 and IT202 overlap on Monday" in html)
+html = faculty("faculty/schedule.php?sem=1st%20Sem")[1]
+check("weekly schedule places classes on the grid and marks the conflict",
+      html.count('class="tt-class') == 3 and "tt-class conflict" in html and "Schedule conflict" in html)
+html = faculty(f"faculty/classlist.php?subject={subject}")[1]
+check("class list shows the enrolled student", "2014-052" in html and "Flores, Karl Macniel" in html and "Approved" in html)
+status, csv, headers = faculty(f"faculty/classlist.php?subject={subject}&format=csv")
+check("class list downloads as CSV", status == 200 and "text/csv" in (headers.get("Content-Type") or "")
+      and "Student number" in csv and "2014-052,Flores" in csv)
+sql("UPDATE studenttbl SET lname='=HYPERLINK(1)' WHERE studnum='2014-052'")
+check("CSV cells that look like formulas are neutralised",
+      "'=HYPERLINK(1)" in faculty(f"faculty/classlist.php?subject={subject}&format=csv")[1])
+sql("UPDATE studenttbl SET lname='Flores' WHERE studnum='2014-052'")
+other_faculty = client()
+login(other_faculty, "faculty_two", "faculty-password")
+status, _, where = other_faculty(f"faculty/classlist.php?subject={subject}")
+check("faculty cannot open another instructor's class list", status == 303 and where == "classlist.php"
+      and "2014-052" not in other_faculty(f"faculty/classlist.php?subject={subject}&format=csv")[1])
+check("student cannot open faculty class lists", student(f"faculty/classlist.php?subject={subject}")[0] == 302)
+sql("UPDATE subjecttbl SET semester='{}', day='{}', time='{}', room='{}' WHERE ID={}".format(*original, subject))
+sql("UPDATE subjecttbl SET semester='Archived', day='', time='', room='' WHERE subjectcode='IT202'")
+sql("DELETE FROM faculty_subject WHERE subjectID=" + other)
 admin(faculty_page, {"token": csrf, "subject": subject, "faculty": "0"})
 check("registrar can remove an assignment", sql("SELECT COUNT(*) FROM faculty_subject") == "0")
+
+# Teaching assignments: filters and one save for many rows.
+html = admin(faculty_page + "?program=bsit&semester=1st+Sem")[1]
+check("assignment filters narrow the list to one program and semester",
+      "RU-BSIT-101" in html and "RU-BSCS-101" not in html and "RU-BSIT-201" not in html and "RU-BSIT-106" not in html)
+ids = [sql(f"SELECT ID FROM subjecttbl WHERE subjectcode='{code}'") for code in ("RU-BSIT-101", "RU-BSIT-102")]
+bulk = {"token": csrf, "back": "?program=bsit&semester=1st+Sem", "save": "1", **{f"assign[{i}]": faculty_one for i in ids}}
+_, html, where = admin(faculty_page, bulk)
+check("saving the table updates every changed row at once", "2 assignments updated" in al(html) and where == "faculty.php?program=bsit&semester=1st+Sem",
+      (al(html), where))
+check("saving again changes nothing", "No assignment changed" in al(admin(faculty_page, bulk)[1]))
+html = admin(faculty_page + "?program=bsit&semester=1st+Sem&teacher=none")[1]
+check("unassigned filter hides assigned subjects", "RU-BSIT-101" not in html and "RU-BSIT-103" in html)
+admin(faculty_page, dict(bulk, **{f"assign[{i}]": "0" for i in ids}))
+check("rows can be unassigned from the table", sql(f"SELECT COUNT(*) FROM faculty_subject WHERE subjectID IN ({','.join(ids)})") == "0")
 
 today = datetime.now(timezone(timedelta(hours=8))).date()
 def offset(days):

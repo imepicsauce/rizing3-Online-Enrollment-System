@@ -45,9 +45,12 @@ function next_student_id(mysqli $conn): string {
     throw new OverflowException("All student IDs for this registration year have been issued. Please contact the registrar.");
 }
 
-function register_student(mysqli $conn, array $v): string {
+// $claimable: the account has no password yet; the student sets one on the Create student account page.
+// $within runs inside the transaction with the new student ID, before commit.
+function register_student(mysqli $conn, array $v, bool $claimable = false, ?callable $within = null): string {
     $fullname = student_fullname($v);
-    $passwordHash = password_make($v['bdate']);
+    $passwordHash = $claimable ? '' : password_make($v['bdate']);
+    $mustChange = $claimable ? 0 : 1;
 
     ensure_enrollment_access($conn);
     ensure_student_id_sequence($conn);
@@ -55,8 +58,8 @@ function register_student(mysqli $conn, array $v): string {
     try {
         $studentID = next_student_id($conn);
         $account = $conn->prepare("INSERT INTO usertbl (username, password, fullname, user_type, must_change_password)
-            VALUES (?, ?, ?, 'student', 1)");
-        $account->bind_param("sss", $studentID, $passwordHash, $fullname);
+            VALUES (?, ?, ?, 'student', ?)");
+        $account->bind_param("sssi", $studentID, $passwordHash, $fullname, $mustChange);
         $account->execute();
         $accountID = $conn->insert_id;
 
@@ -70,6 +73,7 @@ function register_student(mysqli $conn, array $v): string {
             $v['fathername'], $v['mothername'], $v['guardianname'], $v['bplace'], $v['cstatus'], $v['elemschool'],
             $v['yrgradelem'], $v['hschool'], $v['yrgradhs'], $v['lastschool'], $v['yrlast'], $v['address2']);
         $profile->execute();
+        if ($within) { $within($studentID); }
         $conn->commit();
         return $studentID;
     } catch (Throwable $error) {

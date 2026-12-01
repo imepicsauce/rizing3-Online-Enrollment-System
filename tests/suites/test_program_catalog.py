@@ -1,7 +1,9 @@
 from helpers import al, check, client, finish, login, sql, token
 
-check("all seven programs offer six subjects in each semester",
-      sql("SELECT COUNT(*) FROM (SELECT course_con, semester FROM subjecttbl WHERE semester IN ('1st Sem','2nd Sem') GROUP BY course_con,semester HAVING COUNT(*)=6) terms") == "14")
+check("four programs are offered",
+      sql("SELECT GROUP_CONCAT(course_code ORDER BY course_code) FROM courses_tbl WHERE is_offered=1") == "bsa,bsba,bscs,bsit")
+check("each program offers five subjects in each semester",
+      sql("SELECT COUNT(*) FROM (SELECT course_con, semester FROM subjecttbl WHERE semester IN ('1st Sem','2nd Sem') GROUP BY course_con,semester HAVING COUNT(*)=5) terms") == "8")
 student = client()
 login(student, "2014-052", "123456")
 page = student("student/enroll.php?sem=2nd%20Sem")[1]
@@ -13,7 +15,7 @@ check("a subject from the wrong term cannot be submitted", "not offered" in al(r
 sql("UPDATE courses_tbl SET is_offered=0 WHERE course_code='bsit'")
 check("retired program disappears from public catalog and registration",
       "Bachelor of Science in Information Technology" not in client()("index.php")[1]
-      and 'value="bsit"' not in client()("register.php")[1].replace("'", '"'))
+      and 'value="bsit"' not in client()("apply.php")[1].replace("'", '"'))
 page = student("student/enroll.php?sem=2nd%20Sem")[1]
 check("retired program students retain curriculum access without new offerings",
       "RU-BSIT-201" not in page and "RU-BSIT-201" in student("student/curriculum.php")[1])

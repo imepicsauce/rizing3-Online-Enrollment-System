@@ -4,12 +4,12 @@ $registrar = $_SESSION['type'] === 'admin';
 $workspaceName = $registrar ? 'Registrar workspace' : 'Student portal';
 $home = $registrar ? 'adminindex.php' : 'studentindex.php';
 $navigation = $registrar
-    ? [$home => 'Home', 'approvals.php' => 'Approvals', 'calendar.php' => 'Enrollment schedule', 'report.php' => 'Enrollment report', 'userreg.php' => 'Students', 'subjectreg.php' => 'Subjects', 'courses.php' => 'Courses', 'faculty.php' => 'Faculty access']
+    ? [$home => 'Home', 'applications.php' => 'Applications', 'approvals.php' => 'Approvals', 'calendar.php' => 'Enrollment schedule', 'report.php' => 'Enrollment report', 'userreg.php' => 'Students', 'subjectreg.php' => 'Subjects', 'courses.php' => 'Courses', 'faculty.php' => 'Faculty access']
     : [$home => 'Home', 'enroll.php' => 'Enroll Now', 'report.php' => 'My Enrollment Report', 'curriculum.php' => 'Curriculum', 'studentprofile.php' => 'Profile'];
 if ($_SESSION['type'] === 'faculty') {
     $workspaceName = 'Faculty portal';
     $home = 'index.php';
-    $navigation = [$home => 'Teaching schedule'];
+    $navigation = [$home => 'Home', 'schedule.php' => 'Weekly schedule', 'classlist.php' => 'Class lists'];
 }
 $headerStudent = null;
 if ($_SESSION['type'] === 'student') {

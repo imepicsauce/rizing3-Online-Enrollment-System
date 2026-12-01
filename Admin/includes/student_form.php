@@ -34,9 +34,11 @@
 			<?php } ?>
 		</select>
         </label>
-        <label><?= empty($publicRegistration) ? 'Section / year level *' : 'Year and section (if assigned)' ?>
-            <input type='text' <?= empty($publicRegistration) ? 'required' : '' ?> maxlength='50' id="yrlvlsec" name='yrlvlsec' value="<?php echo sf_val($v, 'yrlvlsec'); ?>" />
+        <?php if (empty($publicRegistration)) { // The registrar sets the year level when accepting an application. ?>
+        <label>Section / year level *
+            <input type='text' required maxlength='50' id="yrlvlsec" name='yrlvlsec' value="<?php echo sf_val($v, 'yrlvlsec'); ?>" />
         </label>
+        <?php } ?>
     </div>
 </fieldset>
 <fieldset>

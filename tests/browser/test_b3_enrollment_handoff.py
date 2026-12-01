@@ -54,22 +54,36 @@ with sync_playwright() as playwright:
     # Preserve the published dates to verify a partial migration, including existing records.
     sql("DROP TABLE student_id_sequence, faculty_subject")
     sql("ALTER TABLE usertbl DROP COLUMN must_change_password")
-    student.get_by_role("link", name="Create student account", exact=True).click()
-    for field, value in {"bdate":"2004-05-06", "yrlvlsec":"I-1", "fname":"Sam", "lname":"Rivera", "address":"Roxas"}.items():
+    student.get_by_role("link", name="Apply for enrollment", exact=True).first.click()
+    for field, value in {"bdate":"2004-05-06", "fname":"Sam", "lname":"Rivera", "address":"Roxas"}.items():
         student.fill("[name=" + field + "]", value)
     student.select_option("[name=course]", "bsit")
     student.check("input[value=female]")
     student.click("[name=register]")
-    student.wait_for_url("**/portal.php")
-    student_id = re.search(r"Student ID: ([0-9]{2}-[0-9]{4})\.", student.locator(".portal-notice").inner_text()).group(1)
-    check("registration requires the first password change", sql(
-        f"SELECT must_change_password FROM usertbl WHERE username='{student_id}'") == "1")
+    student.wait_for_url("**/status.php")
+    reference = student.locator(".reference-number").inner_text().strip()
+    check("applying gives a reference number and creates no account",
+          re.fullmatch(r"APP-[A-Z0-9]{8}", reference) and sql("SELECT COUNT(*) FROM studenttbl WHERE lname='Rivera'") == "0")
+    admin.goto(BASE + "Admin/applications.php")
+    admin.locator("article", has_text="Rivera, Sam").get_by_role("button", name="Accept and issue student ID").click()
+    admin.wait_for_selector(".portal-notice")
+    student_id = re.search(r"Student ID ([0-9]{2}-[0-9]{4})", admin.locator(".portal-notice").inner_text()).group(1)
     check("existing accounts keep their credentials", sql(
         "SELECT must_change_password FROM usertbl WHERE username='admins'") == "0")
-    check("student ID is ready to use at sign-in", student.input_value("[name=username]") == student_id)
     check("registration preserves unknown graduation years", sql(
         f"SELECT COUNT(*) FROM studenttbl WHERE studnum='{student_id}' AND dategradelem='' AND datehsgrad='' AND datelastgrad=''"
     ) == "1")
+    student.fill("[name=bdate]", "2004-05-06")
+    student.click("[name=check]")
+    student.get_by_role("link", name="Create your student account").click()
+    student.wait_for_url("**/register.php?id=*")
+    student.fill("[name=reference]", reference)
+    student.fill("[name=bdate]", "2004-05-06")
+    student.fill("[name=password]", "my-private-password")
+    student.fill("[name=password2]", "my-private-password")
+    student.click("[name=create]")
+    student.wait_for_url("**/portal.php")
+    check("student ID is ready to use at sign-in", student.input_value("[name=username]") == student_id)
 
     admin.goto(BASE + "Admin/addnewsubj.php")
     admin.select_option("[name=course]", "bsit")
@@ -84,12 +98,7 @@ with sync_playwright() as playwright:
     admin.click("[name=register]")
     admin.wait_for_url("**/subjectreg.php")
 
-    sign_in(student, student_id, "2004-05-06", "changepass.php")
-    student.fill("[name=opassword]", "2004-05-06")
-    student.fill("[name=password]", "my-private-password")
-    student.fill("[name=password2]", "my-private-password")
-    student.click("[name=cpass]")
-    student.wait_for_url("**/studentindex.php")
+    sign_in(student, student_id, "my-private-password", "studentindex.php")
     header = student.locator(".header .student-identity")
     check("dashboard header shows the student name and assigned ID",
           header.locator("strong").inner_text() == "Sam Rivera" and student_id in header.inner_text())

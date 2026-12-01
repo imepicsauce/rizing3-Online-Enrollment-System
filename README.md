@@ -17,12 +17,14 @@ Registration and sign-in check for the password-change column and the faculty an
 
 The first registration creates the student ID counter if it is missing and the application database user has permission to create tables. If your installation uses a restricted database user, import `database/migrations/2026-student-id-format.sql` into the existing enrollment database using phpMyAdmin or an account with schema permissions. Existing student IDs remain valid.
 
+Enrollment applications need the `applications` table. The application creates it on first use if its database user may create tables. Otherwise import `database/migrations/2026-admissions.sql`.
+
 If a registration displays a `REG-` reference, check the PHP error log for the matching MySQL number and source line. For `REG-1142`, import both migrations listed above with a database administrator account. For `REG-1054` on an older installation, import the enrollment access migration to add `usertbl.must_change_password`. The full sample schema resets existing records and is for fresh installations only.
 
 ## Accounts and enrollment
 
-- **Students** can create an account from the homepage. The system assigns a student ID such as `26-0001`. The first two digits are the registration year in Manila. The four-digit sequence starts at 0001 each year. Sign in with that ID and the birthdate entered during registration, in `YYYY-MM-DD` format. The first sign-in opens the password change page. Returning students can use their existing ID and current password.
-- **Faculty** sign in with accounts issued under **Faculty access**. They can view the subject, program, units, room and meeting time for each assigned class.
+- **Students** apply first. Applicants fill in the **Apply for enrollment** form and get a reference number such as `APP-K7M2Q9XA`. No account exists yet. The registrar reviews applications under **Applications** and either accepts them, which issues a student ID such as `26-0001`, or marks them as not accepted with an optional note. The first two digits of the ID are the registration year in Manila, and the four-digit sequence starts at 0001 each year. Applicants check **Application status** with their reference number and birthdate. Once accepted, they see their student ID and use **Create your student account** (student ID, reference number, birthdate and a password of at least 10 characters) to set their password. Then they sign in and enroll in subjects. Students the registrar adds directly under **Students** still sign in with their birthdate and change it on first sign-in.
+- **Faculty** sign in with accounts issued under **Faculty access**. Their portal has a teaching overview, a weekly schedule grid that flags overlapping classes, and printable class lists with a CSV download. Registrars assign instructors one program at a time and save all changes at once.
 - **Registrars** publish the dates in Manila time. Registration and adjustment both allow submissions through the last day inclusive. During these windows students can replace a pending form. Changes to approved forms go through the registrar.
 - The sample calendar adapts the phased registration and adjustment approach used by [UC Berkeley](https://registrar.berkeley.edu/registration/enrollment/). Rizing sets its own deadlines.
 
@@ -30,7 +32,9 @@ If a registration displays a `REG-` reference, check the PHP error log for the m
 ```
 index.php            university homepage
 portal.php           portal sign-in
-register.php         student registration
+apply.php            enrollment application (no account yet)
+status.php           application status lookup
+register.php         create a student account after acceptance
 faculty/             faculty teaching schedule
 config/db.php        the one database connection
 includes/            code shared by Admin and student (auth.php: login/role/CSRF helpers, logout.php)
@@ -73,6 +77,6 @@ Automated tests live in `tests/`. Run `python tests/run_tests.py` after every ch
 
 ## Philippine program catalog and demo people
 
-Fresh installations include seven illustrative first-year programs with six subjects per semester. For an existing database, select it in phpMyAdmin and import `database/migrations/2026-program-catalog.sql` before using the updated portal. Re-import this migration if the previous eleven-program catalog is already installed. It retires Nursing, Criminology, Tourism Management, and Hospitality Management from admissions and new enrollment. Existing students, enrollment reports, and faculty accounts remain intact. The supplied curricula and class meetings are examples for registrar review.
+Fresh installations include four illustrative first-year programs (BSIT, BSCS, BSBA and BSA) with five subjects per semester. For an existing database, select it in phpMyAdmin and import `database/migrations/2026-program-catalog.sql` before using the updated portal. Re-import this migration if the previous eleven-program catalog is already installed. It retires Nursing, Criminology, Tourism Management, Hospitality Management, Civil Engineering, Elementary Education and Psychology from admissions and new enrollment, and archives the PATHFit subjects. Existing students, enrollment reports, and faculty accounts remain intact. The supplied curricula and class meetings are examples for registrar review.
 
 To populate a demo database, import `database/sample-students-faculty.sql` after the catalog and the enrollment access and student ID migrations. Use an account with routine creation privileges. This optional script creates one fictional student and one faculty account per program and assigns the faculty member to its sample offerings. The result lists the assigned student IDs and birthdate passwords. Faculty usernames follow `demo.prof.bsit` and initial passwords follow `RizingDemo-BSIT!`, substituting each program code. These sample credentials are intended for demo databases only.

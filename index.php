@@ -46,10 +46,10 @@ try {
             <p class="hero-year">Academic year <?= h(SCHOOL_YEAR) ?></p>
             <h1 id="welcome-title"><span class="hero-intro">Enrollment at</span>Rizing <span class="hero-name">University</span></h1>
             <div class="hero-enrollment">
-                <p>Explore the programs at Rizing, plan your semester, and follow your enrollment through approval.</p>
+                <p>Apply to Rizing, get your student ID once the registrar accepts you, then create your account and choose your subjects.</p>
                 <div class="actions">
-                    <a class="button arrow" href="portal.php">Sign in to enroll</a>
-                    <a class="hero-link" href="register.php">Create student account</a>
+                    <a class="button arrow" href="apply.php">Apply for enrollment</a>
+                    <a class="hero-link" href="status.php">Check application status</a>
                 </div>
             </div>
         </div>
@@ -86,9 +86,10 @@ try {
         </div>
         <?php } ?>
         <ol class="steps">
-            <li><h3>Get your account</h3><p><a href="register.php">Create a student account</a> to receive your ID, then sign in with your birthdate.</p></li>
-            <li><h3>Choose your subjects</h3><p><a href="portal.php">Sign in to the portal</a> to select your semester and the subjects offered for your program.</p></li>
-            <li><h3>Review and submit</h3><p>Check your units and fees, then submit your form. Track approval in My Enrollment Report.</p></li>
+            <li><h3>Apply for enrollment</h3><p><a href="apply.php">Submit your application</a> with your personal and school details. Keep the reference number you receive.</p></li>
+            <li><h3>Wait for acceptance</h3><p>The registrar reviews your application. <a href="status.php">Check your status</a> to see your student ID once you are accepted.</p></li>
+            <li><h3>Create your account</h3><p>Use your student ID, reference number and birthdate to <a href="register.php">create your student account</a>.</p></li>
+            <li><h3>Choose your subjects</h3><p><a href="portal.php">Sign in to the portal</a>, pick your subjects, review the fees and submit your form for approval.</p></li>
         </ol>
         </div>
     </section>

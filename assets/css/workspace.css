@@ -125,3 +125,71 @@ tr[id^="form-"]:target {background:#fbefdf;outline:2px solid var(--accent);outli
 @media(max-width:800px){.nav-group {display:none}}
 .faculty-assignment {justify-content:flex-start}
 .faculty-assignment label {display:grid;gap:.25rem;min-width:min(100%,21rem)}
+
+/* Faculty portal */
+.visually-hidden {position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.stats {margin:1.4rem 0}
+.stats dd {font:2rem var(--serif);font-variant-numeric:tabular-nums}
+.attention {margin:1.4rem 0}
+.attention h2 {font-size:1.35rem;margin:0 0 .4rem}
+.attention ul {margin:.3rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.class-details {margin-bottom:1rem}
+.term-switch {display:flex;gap:.3rem;margin-bottom:.5rem}
+.term-switch a {padding:.5rem .9rem;border:1px solid var(--line);background:white;text-decoration:none;font-weight:600}
+.term-switch a[aria-current] {background:var(--accent);border-color:var(--accent);color:white}
+.print-heading {max-width:none}
+.timetable {display:grid;grid-template-columns:4.6rem repeat(var(--days),minmax(7.5rem,1fr));grid-template-rows:2.2rem repeat(var(--rows),1.7rem);min-width:calc(4.6rem + var(--days) * 7.5rem);background:white;border:1px solid var(--line);margin:1rem 0}
+.tt-day {grid-row:1;padding:.4rem .5rem;font-weight:650;background:#e9ece6;border-left:1px solid var(--line)}
+.tt-hour {grid-column:1;padding:0 .45rem;font-size:.78rem;color:var(--muted);transform:translateY(-.55em);background:white;z-index:1}
+.tt-line {grid-column:2 / -1;border-top:1px solid #e4e6e0}
+.tt-class {z-index:2;display:flex;flex-direction:column;gap:.05rem;margin:1px 2px 1px calc(2px + (100% - 4px) * var(--lane) / var(--lanes));width:calc((100% - 4px) / var(--lanes));padding:.3rem .45rem;overflow:hidden;font-size:.8rem;line-height:1.3;background:#f9dfc6;border-left:4px solid var(--accent);color:#3c2414}
+.tt-class strong {font-size:.86rem}
+.tt-class a {color:var(--accent);margin-top:auto}
+.tt-class.conflict {background:#f6d3cf;border-left-color:#a1261b;outline:2px dashed #a1261b;outline-offset:-2px}
+@media print {
+  .timetable {min-width:0;border-color:#999;grid-template-rows:2rem repeat(var(--rows),1.35rem)}
+  .tt-class,.tt-day {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .stats dd {font-size:1.4rem}
+}
+.nowrap {white-space:nowrap}
+
+/* Registrar: teaching assignments */
+.assignment-count {margin:.4rem 0 .6rem}
+.assignment-count strong {color:var(--accent)}
+.assignment-sheet td {vertical-align:middle;padding-top:.45rem;padding-bottom:.45rem}
+.assignment-sheet td label {font-weight:550}
+.assignment-sheet select {min-width:13rem;padding:.4rem .5rem}
+.assignment-sheet tr.unassigned td:first-child {box-shadow:inset 3px 0 0 var(--accent)}
+.save-bar {position:sticky;bottom:0;z-index:3;display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding:.8rem 1rem;background:#f0ede6;border-top:1px solid var(--line)}
+.save-bar span {color:var(--muted);font-size:.92rem}
+.save-bar span.has-changes {color:var(--accent);font-weight:650}
+.add-faculty {margin-top:1.2rem}
+.add-faculty summary {cursor:pointer;color:var(--accent);font-weight:600;width:fit-content;margin-bottom:.6rem}
+
+/* Public admissions pages */
+.header nav.identity a {font-weight:550}
+.admission-steps {display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;list-style:none;margin:1.6rem 0 0;padding:0;counter-reset:admission;font-size:.9rem;color:var(--muted)}
+.admission-steps li {counter-increment:admission}
+.admission-steps li::before {content:counter(admission) '. '}
+.admission-steps li[aria-current] {color:var(--accent);font-weight:650}
+.registration .account-help {margin-top:1.2rem}
+.application-receipt {margin:1rem 0 1.6rem}
+.reference-number {font:2.4rem var(--serif);letter-spacing:.04em;color:white;margin:.2rem 0 .8rem}
+.application-result {background:white;border:1px solid var(--line);border-top:4px solid #b57a1d;padding:1.4rem;margin:1rem 0 1.6rem}
+.application-result.status-accepted {border-top-color:#2f6b45}
+.application-result.status-declined {border-top-color:#8d2a1f}
+.application-result h2 {margin:0 0 .8rem}
+.application-result dl {border:0;padding:0;margin-bottom:1rem}
+.application-result .student-id {font:1.8rem var(--serif);color:var(--accent)}
+@media print {.reference-number {color:black}.application-receipt .btn {display:none}}
+/* Registrar: applications */
+.application-card {background:white;border:1px solid var(--line);padding:1.1rem 1.25rem;margin:0 0 1rem}
+.application-card > header {display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.application-card h2 {font-size:1.45rem;margin:0}
+.application-card header p {margin:.2rem 0 .4rem}
+.application-card details > summary {cursor:pointer;color:var(--accent);font-weight:600;width:fit-content}
+.application-card details dl {margin-top:.7rem;padding:1rem;background:var(--paper)}
+.application-actions {display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.application-actions form {display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
+.application-actions label {display:grid;gap:.3rem;font-size:.9rem;font-weight:550}
+.application-actions .confirm-action form {margin-top:.6rem}

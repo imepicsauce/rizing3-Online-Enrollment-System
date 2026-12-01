@@ -9,6 +9,9 @@ $stmt = $conn->prepare("SELECT COUNT(*) FROM student_subject WHERE approved=0 AN
 $stmt->bind_param('sss', $year, $semester, $semester);
 $stmt->execute();
 $pendingForms = (int)$stmt->get_result()->fetch_row()[0];
+require_once __DIR__ . '/../includes/admissions.php';
+ensure_admissions($conn);
+$pendingApplications = (int)$conn->query("SELECT COUNT(*) FROM applications WHERE status='pending'")->fetch_row()[0];
 
 $pageTitle = 'Registrar overview';
 require __DIR__ . '/../includes/workspace_top.php';
@@ -18,6 +21,7 @@ require __DIR__ . '/../includes/workspace_top.php';
 <p><?= $pendingForms ? 'Review submitted subjects and units before approving each enrollment.' : 'Your approval queue is clear.' ?></p>
 <a class="btn" href="approvals.php">Review pending forms</a></section>
 <h2>Registrar tasks</h2>
+<div class="term"><strong>Enrollment applications</strong><span><?= $pendingApplications ? $pendingApplications . ' waiting for review' : 'No applications waiting' ?></span><a href="applications.php">Review applications</a></div>
 <div class="term"><strong>Enrollment calendar</strong><span>Registration, adjustment and closing dates</span><a href="calendar.php">Manage dates</a></div>
 <div class="term"><strong>Student records</strong><span>Accounts, profiles and password resets</span><a href="userreg.php">Manage students</a></div>
 <div class="term"><strong>Academic catalog</strong><span>Subject offerings and degree programs</span><a href="subjectreg.php">Manage subjects</a><a href="courses.php">Courses</a></div>
